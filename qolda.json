@@ -1,6 +1,42 @@
 {
  "books": [
   {
+   "id": "39b4705824031af6",
+   "title": "Суҳбат одоблари",
+   "author": "Муҳаммад ибн Иброҳим Ал-Ҳамд",
+   "category": "Odob",
+   "catOrder": 500,
+   "url": "https://github.com/kutubxonamiz/kutubxonamiz-kitoblar/releases/download/kitoblar/39b4705824031af6.pdf",
+   "cover": "https://raw.githubusercontent.com/kutubxonamiz/kutubxonamiz-kitoblar/main/covers/39b4705824031af6.jpg?v=3d040d54",
+   "size": 37464198,
+   "added": "2026-11-29T07:27:08+00:00",
+   "description": "Шарҳловчи: Абу Яҳё",
+   "lang": "kirill",
+   "group": "Odob/suhbatodoblari",
+   "md5": "a6d73d040d54d57860261714c72c8bc65ccabb74940af242ec60c792e5e7efe8",
+   "pv": 4,
+   "coverSrc": "pdf:a6d73d040d54",
+   "manba": "qolda"
+  },
+  {
+   "id": "b83ada356bc9a21d",
+   "title": "Suhbat odoblari",
+   "author": "Muhammad ibn Ibrohim Al-Hamd",
+   "category": "Odob",
+   "catOrder": 500,
+   "url": "https://github.com/kutubxonamiz/kutubxonamiz-kitoblar/releases/download/kitoblar/b83ada356bc9a21d.pdf",
+   "cover": "https://raw.githubusercontent.com/kutubxonamiz/kutubxonamiz-kitoblar/main/covers/b83ada356bc9a21d.jpg?v=ebaa5277",
+   "size": 37235907,
+   "added": "2026-11-29T07:27:06+00:00",
+   "description": "Sharhlovchi: Abu Yahyo",
+   "lang": "lotin",
+   "group": "Odob/suhbatodoblari",
+   "md5": "845aebaa52777d414ad7f3efa27657fdd0a75f52a47680fd1b33332fd866e9ea",
+   "pv": 4,
+   "coverSrc": "pdf:845aebaa5277",
+   "manba": "qolda"
+  },
+  {
    "id": "2e4964709dc84655",
    "title": "Қиссаларнинг гўзали (4-китоб)",
    "author": "Абу Яҳё",
