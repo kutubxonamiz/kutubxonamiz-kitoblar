@@ -1,6 +1,42 @@
 {
  "books": [
   {
+   "id": "91cecb901b1801f1",
+   "title": "Қиссаларнинг гўзали (5-китоб)",
+   "author": "Абу Яҳё",
+   "category": "Tafsir",
+   "catOrder": 1,
+   "url": "https://github.com/kutubxonamiz/kutubxonamiz-kitoblar/releases/download/kitoblar/91cecb901b1801f1.pdf",
+   "cover": "https://raw.githubusercontent.com/kutubxonamiz/kutubxonamiz-kitoblar/main/covers/91cecb901b1801f1.jpg?v=3aacc819",
+   "size": 64163895,
+   "added": "2026-12-09T03:43:13+00:00",
+   "description": "Юсуф сурасининг тафсири: 43–54-оятлар",
+   "lang": "kirill",
+   "group": "Tafsir/qissalarninggozali5kitob",
+   "md5": "e9b13aacc8191f3edc16760833bb5f3d2cafdcbd8780dd2b6124de677a98447b",
+   "pv": 4,
+   "coverSrc": "pdf:e9b13aacc819",
+   "manba": "qolda"
+  },
+  {
+   "id": "c503303cf445d029",
+   "title": "Qissalarning go'zali (5-kitob)",
+   "author": "Abu Yahyo",
+   "category": "Tafsir",
+   "catOrder": 1,
+   "url": "https://github.com/kutubxonamiz/kutubxonamiz-kitoblar/releases/download/kitoblar/c503303cf445d029.pdf",
+   "cover": "https://raw.githubusercontent.com/kutubxonamiz/kutubxonamiz-kitoblar/main/covers/c503303cf445d029.jpg?v=42c7b328",
+   "size": 50830371,
+   "added": "2026-12-09T03:43:08+00:00",
+   "description": "Yusuf surasining tafsiri: 43–54-oyatlar",
+   "lang": "lotin",
+   "group": "Tafsir/qissalarninggozali5kitob",
+   "md5": "dac142c7b328199521b647110c3e27d28785522b7aa7b0467955ddca4e4e3134",
+   "pv": 4,
+   "coverSrc": "pdf:dac142c7b328",
+   "manba": "qolda"
+  },
+  {
    "id": "ab921362f277353f",
    "title": "Асмаул ҳусна (1-жилд)",
    "author": "Абу Яҳё",
