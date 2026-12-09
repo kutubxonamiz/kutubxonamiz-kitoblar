@@ -1,4 +1,35 @@
 {
- "updated": "2026-11-22T05:28:12+00:00",
- "items": []
+ "updated": "2026-12-09T03:19:57+00:00",
+ "items": [
+  {
+   "id": "d5ea28456a0d5348",
+   "title": "Yangi kitob: «Asmaul husna» (1-jild)",
+   "date": "2026-12-09T02:49:54.126Z",
+   "modified": "2026-12-09T02:49:56.339Z",
+   "cover": "https://raw.githubusercontent.com/kutubxonamiz/kutubxonamiz-kitoblar/main/news/d5ea28456a0d5348/1.jpg?v=24956339",
+   "excerpt": "Allohning go'zal ismlari haqidagi kitobimizning birinchi jildi chop etildi va ilovaga qo'shildi. Zaytun nashriyoti navbatdagi kitobini taqdim etadi: Abu Yahyoning «Asmaul husna. Al",
+   "blocks": [
+    {
+     "type": "img",
+     "url": "https://raw.githubusercontent.com/kutubxonamiz/kutubxonamiz-kitoblar/main/news/d5ea28456a0d5348/1.jpg?v=24956339"
+    },
+    {
+     "type": "p",
+     "text": "Allohning go'zal ismlari haqidagi kitobimizning birinchi jildi chop etildi va ilovaga qo'shildi."
+    },
+    {
+     "type": "p",
+     "text": "Zaytun nashriyoti navbatdagi kitobini taqdim etadi: Abu Yahyoning «Asmaul husna. Allohning go'zal ismlari» kitobining birinchi jildi."
+    },
+    {
+     "type": "p",
+     "text": "Kitob boshida Asmaul husnaning ta'rifi, unga tegishli qoidalar va Allohning ismlarini o'rganishdan ko'zlangan maqsadlar bayon qilingan. So'ng Alloh taoloning dastlabki yigirmata ismi, ya'ni Alloh, Ar-Rahmon va Ar-Rohiymdan Al-Musovvirgacha bo'lgan ismlar alohida boblarda sharhlangan. Har bir bobda ismning ma'nosi, uning xususiyatlari va bandaning hayotidagi o'rni yoritilgan. Bob oxirida qisqacha xulosa va o'zini sinash uchun savollar berilgan."
+    },
+    {
+     "type": "p",
+     "text": "Kitob lotin va kirill yozuvida «Asma ul husna» bo'limida joylandi."
+    }
+   ]
+  }
+ ]
 }
