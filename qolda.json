@@ -1,6 +1,42 @@
 {
  "books": [
   {
+   "id": "ab921362f277353f",
+   "title": "Асмаул ҳусна (1-жилд)",
+   "author": "Абу Яҳё",
+   "category": "Asma ul husna",
+   "catOrder": 7,
+   "url": "https://github.com/kutubxonamiz/kutubxonamiz-kitoblar/releases/download/kitoblar/ab921362f277353f.pdf",
+   "cover": "https://raw.githubusercontent.com/kutubxonamiz/kutubxonamiz-kitoblar/main/covers/ab921362f277353f.jpg?v=f44d7151",
+   "size": 91236995,
+   "added": "2026-12-09T02:25:47+00:00",
+   "description": "Аллоҳнинг гўзал исмлари: 1–20-исмлар",
+   "lang": "kirill",
+   "group": "Asma ul husna/asmaulhusna1jild",
+   "md5": "a94cf44d7151a39cd2cc1a6c98d43274cbe311bc6435642b18cbf407998208ef",
+   "pv": 4,
+   "coverSrc": "pdf:a94cf44d7151",
+   "manba": "qolda"
+  },
+  {
+   "id": "14108dba21a5ba41",
+   "title": "Asmaul husna (1-jild)",
+   "author": "Abu Yahyo",
+   "category": "Asma ul husna",
+   "catOrder": 7,
+   "url": "https://github.com/kutubxonamiz/kutubxonamiz-kitoblar/releases/download/kitoblar/14108dba21a5ba41.pdf",
+   "cover": "https://raw.githubusercontent.com/kutubxonamiz/kutubxonamiz-kitoblar/main/covers/14108dba21a5ba41.jpg?v=3175b50a",
+   "size": 28448433,
+   "added": "2026-12-09T02:25:38+00:00",
+   "description": "Allohning go'zal ismlari: 1–20-ismlar",
+   "lang": "lotin",
+   "group": "Asma ul husna/asmaulhusna1jild",
+   "md5": "df1f3175b50a539a5e17d7b9ab02dc42cff39b02e9db85b3ddf588dbeb06383e",
+   "pv": 4,
+   "coverSrc": "pdf:df1f3175b50a",
+   "manba": "qolda"
+  },
+  {
    "id": "39b4705824031af6",
    "title": "Суҳбат одоблари",
    "author": "Муҳаммад ибн Иброҳим Ал-Ҳамд",
