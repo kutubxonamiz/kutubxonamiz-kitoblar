@@ -1,6 +1,36 @@
 {
- "updated": "2026-12-09T03:19:57+00:00",
+ "updated": "2026-12-14T19:43:32+00:00",
  "items": [
+  {
+   "id": "cf44923174950c3b",
+   "title": "Yangi kitob: «Siyrat va siyosat»",
+   "date": "2026-12-14T19:42:53.356Z",
+   "modified": "2026-12-14T19:42:55.356Z",
+   "cover": "https://raw.githubusercontent.com/kutubxonamiz/kutubxonamiz-kitoblar/main/news/cf44923174950c3b/1.jpg?v=94255356",
+   "excerpt": "Zaytun nashriyoti navbatdagi kitobini taqdim etadi: Abu Yahyoning «Siyrat va siyosat» kitobi. Kitob muallifning «Kitmon» (Maxfiylik) darsi asosida yozilgan. Unda Rosululloh sollall",
+   "blocks": [
+    {
+     "type": "img",
+     "url": "https://raw.githubusercontent.com/kutubxonamiz/kutubxonamiz-kitoblar/main/news/cf44923174950c3b/1.jpg?v=94255356"
+    },
+    {
+     "type": "p",
+     "text": "Zaytun nashriyoti navbatdagi kitobini taqdim etadi: Abu Yahyoning «Siyrat va siyosat» kitobi."
+    },
+    {
+     "type": "p",
+     "text": "Kitob muallifning «Kitmon» (Maxfiylik) darsi asosida yozilgan. Unda Rosululloh sollallohu alayhi vasallam siyratidan olinadigan siyosiy saboqlar va musulmon kishining hayotida maxfiylikning o'rni bayon qilinadi."
+    },
+    {
+     "type": "p",
+     "text": "Kitobda Qur'oni karimdagi maxfiylik ibratlari, Abdulloh ibn Jahsh sariyasi va muhrlangan maktub, Ahzob g'azoti, Makka fathi kabi voqealardan saboqlar keltirilgan. Shuningdek, Rosululloh sollallohu alayhi vasallamning xabar to'plovchi sahobalari va ularni tanlash mezonlari haqida ham so'z boradi."
+    },
+    {
+     "type": "p",
+     "text": "Kitob lotin va kirill yozuvida yangi «Siyosat» bo'limiga joylandi."
+    }
+   ]
+  },
   {
    "id": "d5ea28456a0d5348",
    "title": "Yangi kitob: «Asmaul husna» (1-jild)",
