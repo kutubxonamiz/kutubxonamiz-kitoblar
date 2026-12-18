@@ -1,6 +1,192 @@
 {
- "updated": "2026-12-14T19:43:32+00:00",
+ "updated": "2026-12-18T08:44:05+00:00",
  "items": [
+  {
+   "id": "0a8631d0bad31eba",
+   "title": "Alhamdulillah: kitoblarimiz soni 30 taga yetdi",
+   "date": "2026-12-18T08:43:19.821Z",
+   "modified": "2026-12-18T08:43:21.991Z",
+   "cover": "https://raw.githubusercontent.com/kutubxonamiz/kutubxonamiz-kitoblar/main/news/0a8631d0bad31eba/1.jpg?v=84321991",
+   "excerpt": "Alhamdulillah, Zaytun nashriyotida chop etilgan kitoblar soni 30 taga yetdi. Barchasi Kutubxonamiz ilovasida lotin va kirill yozuvida bepul o'qish uchun joylangan. 1. Qissalarning ",
+   "blocks": [
+    {
+     "type": "img",
+     "url": "https://raw.githubusercontent.com/kutubxonamiz/kutubxonamiz-kitoblar/main/news/0a8631d0bad31eba/1.jpg?v=84321991"
+    },
+    {
+     "type": "p",
+     "text": "Alhamdulillah, Zaytun nashriyotida chop etilgan kitoblar soni 30 taga yetdi. Barchasi Kutubxonamiz ilovasida lotin va kirill yozuvida bepul o'qish uchun joylangan."
+    },
+    {
+     "type": "h",
+     "text": "Tafsir"
+    },
+    {
+     "type": "p",
+     "text": "1. Qissalarning go'zali (1-kitob)"
+    },
+    {
+     "type": "p",
+     "text": "2. Qissalarning go'zali (2-kitob)"
+    },
+    {
+     "type": "p",
+     "text": "3. Qissalarning go'zali (3-kitob)"
+    },
+    {
+     "type": "p",
+     "text": "4. Qissalarning go'zali (4-kitob)"
+    },
+    {
+     "type": "p",
+     "text": "5. Qissalarning go'zali (5-kitob)"
+    },
+    {
+     "type": "p",
+     "text": "6. Qissalarning go'zali (6-kitob)"
+    },
+    {
+     "type": "p",
+     "text": "7. Yusuf surasidan 1569+41 foyda"
+    },
+    {
+     "type": "h",
+     "text": "Hikmatlar"
+    },
+    {
+     "type": "p",
+     "text": "8. Kun hikmati 1"
+    },
+    {
+     "type": "p",
+     "text": "9. Kun hikmati 2"
+    },
+    {
+     "type": "h",
+     "text": "Tolibi ilmlar uchun"
+    },
+    {
+     "type": "p",
+     "text": "10. Ilmga ishtiyoq"
+    },
+    {
+     "type": "h",
+     "text": "Ayol va qizlar uchun"
+    },
+    {
+     "type": "p",
+     "text": "11. Ayollar uchun 60 eslatma"
+    },
+    {
+     "type": "p",
+     "text": "12. Ayollarga oid 100 hadis"
+    },
+    {
+     "type": "p",
+     "text": "13. Ey qizim"
+    },
+    {
+     "type": "p",
+     "text": "14. Muslima ayolga tegishli fatvolar"
+    },
+    {
+     "type": "h",
+     "text": "Tushlar"
+    },
+    {
+     "type": "p",
+     "text": "15. O'tmishdagi tushlar"
+    },
+    {
+     "type": "h",
+     "text": "Ramazon"
+    },
+    {
+     "type": "p",
+     "text": "16. Ramazon madrasasi"
+    },
+    {
+     "type": "h",
+     "text": "Asma ul husna"
+    },
+    {
+     "type": "p",
+     "text": "17. Allohning go'zal, xabariy, ixtilofli ismlari hamda sifatlari va fe'llari"
+    },
+    {
+     "type": "p",
+     "text": "18. Asmaul husna (1-jild)"
+    },
+    {
+     "type": "p",
+     "text": "19. Asmaul husna (2-jild)"
+    },
+    {
+     "type": "h",
+     "text": "Iblis"
+    },
+    {
+     "type": "p",
+     "text": "20. Iblisning nayranglari (1-kitob)"
+    },
+    {
+     "type": "p",
+     "text": "21. Iblisning nayranglari (2-kitob)"
+    },
+    {
+     "type": "h",
+     "text": "Siyosat"
+    },
+    {
+     "type": "p",
+     "text": "22. Siyrat va siyosat"
+    },
+    {
+     "type": "h",
+     "text": "Odob"
+    },
+    {
+     "type": "p",
+     "text": "23. Suhbat odoblari"
+    },
+    {
+     "type": "h",
+     "text": "Umumiy"
+    },
+    {
+     "type": "p",
+     "text": "24. G'ulom izidan hidoyat (1-kitob)"
+    },
+    {
+     "type": "p",
+     "text": "25. G'ulom izidan hidoyat (2-kitob)"
+    },
+    {
+     "type": "p",
+     "text": "26. G'ulom izidan hidoyat (3-kitob)"
+    },
+    {
+     "type": "p",
+     "text": "27. Konstitutsiya islom ko'zoynagida"
+    },
+    {
+     "type": "p",
+     "text": "28. Kun foydasi"
+    },
+    {
+     "type": "p",
+     "text": "29. Xotiralar 1"
+    },
+    {
+     "type": "p",
+     "text": "30. Xotiralar 2"
+    },
+    {
+     "type": "p",
+     "text": "Inshaalloh, yangi kitoblar bilan davom etamiz."
+    }
+   ]
+  },
   {
    "id": "cf44923174950c3b",
    "title": "Yangi kitob: «Siyrat va siyosat»",
