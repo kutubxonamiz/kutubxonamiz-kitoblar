@@ -1,6 +1,42 @@
 {
  "books": [
   {
+   "id": "392d380df751268e",
+   "title": "Қиссаларнинг гўзали (6-китоб)",
+   "author": "Абу Яҳё",
+   "category": "Tafsir",
+   "catOrder": 1,
+   "url": "https://github.com/kutubxonamiz/kutubxonamiz-kitoblar/releases/download/kitoblar/392d380df751268e.pdf",
+   "cover": "https://raw.githubusercontent.com/kutubxonamiz/kutubxonamiz-kitoblar/main/covers/392d380df751268e.jpg?v=edb23a8a",
+   "size": 59453439,
+   "added": "2026-12-18T07:01:16+00:00",
+   "description": "Юсуф сурасининг тафсири: 55–67-оятлар",
+   "lang": "kirill",
+   "group": "Tafsir/qissalarninggozali6kitob",
+   "md5": "be51edb23a8ac0a37f0fb68ba2aa1337620ff6e5cec0914ffcbfd2c081440ea3",
+   "pv": 4,
+   "coverSrc": "pdf:be51edb23a8a",
+   "manba": "qolda"
+  },
+  {
+   "id": "665c26ce8600834a",
+   "title": "Qissalarning go'zali (6-kitob)",
+   "author": "Abu Yahyo",
+   "category": "Tafsir",
+   "catOrder": 1,
+   "url": "https://github.com/kutubxonamiz/kutubxonamiz-kitoblar/releases/download/kitoblar/665c26ce8600834a.pdf",
+   "cover": "https://raw.githubusercontent.com/kutubxonamiz/kutubxonamiz-kitoblar/main/covers/665c26ce8600834a.jpg?v=0823e69f",
+   "size": 50768850,
+   "added": "2026-12-18T07:01:11+00:00",
+   "description": "Yusuf surasining tafsiri: 55–67-oyatlar",
+   "lang": "lotin",
+   "group": "Tafsir/qissalarninggozali6kitob",
+   "md5": "1cbd0823e69f2a49aedc60c56218e363026424991c5d575889ef996591969f0e",
+   "pv": 4,
+   "coverSrc": "pdf:1cbd0823e69f",
+   "manba": "qolda"
+  },
+  {
    "id": "a30bda1d16653c36",
    "title": "Асмаул ҳусна (2-жилд)",
    "author": "Абу Яҳё",
@@ -1044,7 +1080,7 @@
    "coverSrc": "img:0e10b40c3aed621a12bde6a22c76e9b1"
   }
  ],
- "updated": "2026-12-15T03:20:16+00:00",
+ "updated": "2026-12-18T07:01:52+00:00",
  "app": {
   "versionCode": 40,
   "versionName": "1.1.40",
