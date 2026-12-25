@@ -1,6 +1,42 @@
 {
  "books": [
   {
+   "id": "7386a4c594d35553",
+   "title": "Асмаул ҳусна (3-жилд)",
+   "author": "Абу Яҳё",
+   "category": "Asma ul husna",
+   "catOrder": 7,
+   "url": "https://github.com/kutubxonamiz/kutubxonamiz-kitoblar/releases/download/kitoblar/7386a4c594d35553.pdf",
+   "cover": "https://raw.githubusercontent.com/kutubxonamiz/kutubxonamiz-kitoblar/main/covers/7386a4c594d35553.jpg?v=18af1530",
+   "size": 38590502,
+   "added": "2026-12-25T06:50:13+00:00",
+   "description": "Аллоҳнинг гўзал исмлари: 37–51-исмлар",
+   "lang": "kirill",
+   "group": "Asma ul husna/asmaulhusna3jild",
+   "md5": "a93c18af1530ffde573d2bf8ee27e7fede690351531cc9a1fae686aad2085c5d",
+   "pv": 4,
+   "coverSrc": "pdf:a93c18af1530",
+   "manba": "qolda"
+  },
+  {
+   "id": "e9b6d79b4efa0420",
+   "title": "Asmaul husna (3-jild)",
+   "author": "Abu Yahyo",
+   "category": "Asma ul husna",
+   "catOrder": 7,
+   "url": "https://github.com/kutubxonamiz/kutubxonamiz-kitoblar/releases/download/kitoblar/e9b6d79b4efa0420.pdf",
+   "cover": "https://raw.githubusercontent.com/kutubxonamiz/kutubxonamiz-kitoblar/main/covers/e9b6d79b4efa0420.jpg?v=a7567cd6",
+   "size": 32686051,
+   "added": "2026-12-25T06:50:10+00:00",
+   "description": "Allohning go'zal ismlari: 37–51-ismlar",
+   "lang": "lotin",
+   "group": "Asma ul husna/asmaulhusna3jild",
+   "md5": "75e1a7567cd65916f3ed88101ac5f115f69614be95966553fd42692212d351f3",
+   "pv": 4,
+   "coverSrc": "pdf:75e1a7567cd6",
+   "manba": "qolda"
+  },
+  {
    "id": "392d380df751268e",
    "title": "Қиссаларнинг гўзали (6-китоб)",
    "author": "Абу Яҳё",
