@@ -1,6 +1,42 @@
 {
  "books": [
   {
+   "id": "359e1525f80fcdcb",
+   "title": "Қиссаларнинг гўзали (7-китоб)",
+   "author": "Абу Яҳё",
+   "category": "Tafsir",
+   "catOrder": 1,
+   "url": "https://github.com/kutubxonamiz/kutubxonamiz-kitoblar/releases/download/kitoblar/359e1525f80fcdcb.pdf",
+   "cover": "https://raw.githubusercontent.com/kutubxonamiz/kutubxonamiz-kitoblar/main/covers/359e1525f80fcdcb.jpg?v=198c6751",
+   "size": 60143214,
+   "added": "2026-12-26T10:30:34+00:00",
+   "description": "Юсуф сурасининг тафсири: 68–79-оятлар",
+   "lang": "kirill",
+   "group": "Tafsir/qissalarninggozali7kitob",
+   "md5": "3dc1198c6751797b24463fe244d362c0b226b9f23c8dd5dd982898089bc1e976",
+   "pv": 4,
+   "coverSrc": "pdf:3dc1198c6751",
+   "manba": "qolda"
+  },
+  {
+   "id": "5e090705f8fefcbb",
+   "title": "Qissalarning go'zali (7-kitob)",
+   "author": "Abu Yahyo",
+   "category": "Tafsir",
+   "catOrder": 1,
+   "url": "https://github.com/kutubxonamiz/kutubxonamiz-kitoblar/releases/download/kitoblar/5e090705f8fefcbb.pdf",
+   "cover": "https://raw.githubusercontent.com/kutubxonamiz/kutubxonamiz-kitoblar/main/covers/5e090705f8fefcbb.jpg?v=6d0d08f1",
+   "size": 51454471,
+   "added": "2026-12-26T10:30:15+00:00",
+   "description": "Yusuf surasining tafsiri: 68–79-oyatlar",
+   "lang": "lotin",
+   "group": "Tafsir/qissalarninggozali7kitob",
+   "md5": "1aad6d0d08f1c04984bf18f099d16d6cb01188ecef902ac831ab274b119e84fa",
+   "pv": 4,
+   "coverSrc": "pdf:1aad6d0d08f1",
+   "manba": "qolda"
+  },
+  {
    "id": "7386a4c594d35553",
    "title": "Асмаул ҳусна (3-жилд)",
    "author": "Абу Яҳё",
