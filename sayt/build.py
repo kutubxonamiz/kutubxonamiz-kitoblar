@@ -16,11 +16,13 @@ PREVIEW = '--preview' in sys.argv
 
 SITE = os.environ.get('SITE_URL', 'https://zaytunnashriyoti.pages.dev').rstrip('/')
 GH = 'https://github.com/kutubxonamiz/kutubxonamiz-kitoblar/releases/download/kitoblar'
-LINKS = {  # foydalanuvchi yuborgach to'ldiriladi
-    'telegram': os.environ.get('TG_URL', ''),
+LINKS = {
+    'telegram': os.environ.get('TG_URL') or 'https://t.me/Daraxtnashri',
+    'telegram2': os.environ.get('TG2_URL') or 'https://t.me/Daraxtimiz',
     'instagram': os.environ.get('IG_URL', ''),
-    'youtube': os.environ.get('YT_URL', ''),
+    'youtube': os.environ.get('YT_URL') or 'https://www.youtube.com/@AbdullohUstoz',
 }
+SOCIAL = (('telegram', 'Telegram — Daraxt nashri'), ('telegram2', 'Telegram — Daraxtimiz'), ('instagram', 'Instagram'), ('youtube', 'YouTube — Abdulloh ustoz'))
 TODAY = datetime.date.today()
 
 D = json.load(open(DATA))
@@ -188,7 +190,7 @@ BNAV_ICONS = {
 
 def social_links(cls='btn btn-ghost'):
     out = []
-    for k, label in (('telegram', 'Telegram'), ('instagram', 'Instagram'), ('youtube', 'YouTube')):
+    for k, label in SOCIAL:
         if LINKS[k]:
             out.append(f'<a class="{cls}" href="{esc(LINKS[k])}" rel="noopener" target="_blank">{label}</a>')
     return ''.join(out)
@@ -220,7 +222,7 @@ def page(path, title, desc, body, *, lang='lotin', active='', alt=None, jsonld=N
     img = image or SITE + '/static/og.jpg'
     ttl = title if 'Zaytun' in title or 'Зайтун' in title else f'{title} — Zaytun nashriyoti'
     cats_f = ''.join(f'<a href="{rel}bolim/{CAT_SLUG[c]}/">{esc(K(cat_label(c)))}</a>' for c in CATS[:6])
-    soc = ''.join(f'<a href="{esc(LINKS[k])}" rel="noopener" target="_blank">{n}</a>' for k, n in (('telegram', 'Telegram'), ('instagram', 'Instagram'), ('youtube', 'YouTube')) if LINKS[k])
+    soc = ''.join(f'<a href="{esc(LINKS[k])}" rel="noopener" target="_blank">{n}</a>' for k, n in SOCIAL if LINKS[k])
     return f'''<!doctype html>
 <html lang="{hl}" class="no-js">
 <head>
@@ -866,6 +868,8 @@ with open(os.path.join(OUT, 'llms.txt'), 'w') as f:
             f.write(f'- [{L["title"]}]({SITE}/{book_url(p, "")}): {L.get("author") or "Abu Yahyo"}' + (f'. {d}' if d else '') + (f'. {L["pages"]} bet' if L.get('pages') else '') + '. Bepul PDF, lotin va kirill.\n')
         f.write('\n')
     f.write(f'## Boshqa\n\n- [Hikmatlar]({SITE}/hikmatlar/): {len(HIK)} ta hikmat\n- [Kutubxonamiz ilovasi]({SITE}/ilova/): Android ilova\n- [Yangiliklar]({SITE}/yangiliklar/)\n')
+    for k, n in SOCIAL:
+        if LINKS[k]: f.write(f'- [{n}]({LINKS[k]})\n')
 
 with open(os.path.join(OUT, '_headers'), 'w') as f:
     f.write('/static/*\n  Cache-Control: public, max-age=604800\n/covers/*\n  Cache-Control: public, max-age=604800\n/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n')
