@@ -837,6 +837,10 @@ write('oqish/', reader_html)
 # ===================== 404, robots, sitemap, llms =====================
 write('404.html', page('404/', 'Sahifa topilmadi', 'Sahifa topilmadi.', phead('404', 'Sahifa topilmadi', 'Bu manzilda sahifa yo‘q. Bosh sahifaga qayting yoki qidiruvdan foydalaning.', '', '<div class="acts" style="margin-top:24px"><a class="btn btn-gold" href="/">Bosh sahifa</a><a class="btn btn-ghost" href="/qidiruv/">Qidiruv</a></div>'), robots='noindex'))
 
+# Google Search Console tasdiq fayllari
+for _g in ['google6bb291536969b92d.html']:
+    with open(os.path.join(OUT,_g),'w') as f: f.write('google-site-verification: '+_g)
+
 with open(os.path.join(OUT, 'robots.txt'), 'w') as f:
     f.write('# Barcha qidiruv tizimlari va sun\'iy intellekt botlari uchun ochiq\n')
     for ua in ['*', 'Googlebot', 'Bingbot', 'YandexBot', 'GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'Claude-User', 'Claude-SearchBot',
