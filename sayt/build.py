@@ -4,6 +4,12 @@ Ishlatish: python3 build.py data.json news.json covers_dir out_dir [--preview]
 """
 import json, os, re, sys, shutil, html, datetime, math
 from urllib.parse import quote
+import hashlib
+_SD=os.path.join(os.path.dirname(os.path.abspath(__file__)),"static")
+def _av(n):
+    try: return hashlib.md5(open(os.path.join(_SD,n),"rb").read()).hexdigest()[:8]
+    except Exception: return "1"
+ASSET_V={"css":_av("style.css"),"js":_av("app.js")}
 
 DATA, NEWS, COVERS, OUT = sys.argv[1:5]
 PREVIEW = '--preview' in sys.argv
@@ -234,7 +240,7 @@ def page(path, title, desc, body, *, lang='lotin', active='', alt=None, jsonld=N
 <link rel="apple-touch-icon" href="{rel}static/logo-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{rel}static/style.css">
+<link rel="stylesheet" href="{rel}static/style.css?v={ASSET_V["css"]}">
 <script>document.documentElement.classList.remove('no-js')</script>
 {ld}
 </head>
@@ -263,7 +269,7 @@ def page(path, title, desc, body, *, lang='lotin', active='', alt=None, jsonld=N
   </div>
 </footer>
 <nav class="bnav" aria-label="{K('Pastki menyu')}">{bnav}</nav>
-<script src="{rel}static/app.js" defer></script>
+<script src="{rel}static/app.js?v={ASSET_V["js"]}" defer></script>
 </body>
 </html>'''
 
@@ -778,7 +784,6 @@ write('tanlash/', page('tanlash/', 'Qaysi kitobdan boshlay?', '3 ta savolga javo
 <script type="application/json" id="quiz-data">{json.dumps(qd, ensure_ascii=False).replace('</', '<\\/')}</script>
 <div id="quiz-res" aria-live="polite" style="margin-top:40px"></div></div></section>'''))
 reg('tanlash/', prio='0.5')
-
 # ===================== O'QISH (PDF.js) =====================
 reader_html = '''<!doctype html><html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Onlayn o'qish — Zaytun nashriyoti</title><meta name="robots" content="noindex">
