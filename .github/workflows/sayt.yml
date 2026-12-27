@@ -1,0 +1,65 @@
+name: Saytni yangilash
+
+on:
+  workflow_run:
+    workflows: ["Drive'dan kitoblarni ko'chirish", "Yuborilgan kitoblarni qo'shish"]
+    types: [completed]
+  push:
+    branches: [main]
+    paths: ['sayt/**', '.github/workflows/sayt.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sayt
+  cancel-in-progress: false
+
+env:
+  SITE_URL: https://zaytunnashriyoti.pages.dev
+  TG_URL: ''
+  IG_URL: ''
+  YT_URL: ''
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Oldingi holat
+        run: |
+          mkdir -p cache
+          git fetch origin sayt --depth=1 2>/dev/null || true
+          git show origin/sayt:build-data.json > cache/data.json 2>/dev/null || echo '{}' > cache/data.json
+          git show origin/sayt:build-hash.txt > cache/hash.txt 2>/dev/null || echo '' > cache/hash.txt
+          h=$( (cat catalog.json news.json .github/workflows/sayt.yml; find sayt news -type f | sort | xargs cat) | sha256sum | cut -c1-16)
+          echo "H=$h" >> "$GITHUB_ENV"
+          if [ "$h" = "$(cat cache/hash.txt)" ] && [ "${{ github.event_name }}" = "workflow_run" ]; then echo "SKIP=1" >> "$GITHUB_ENV"; fi
+
+      - name: Kerakli dasturlar
+        if: env.SKIP != '1'
+        run: sudo apt-get install -y -qq poppler-utils > /dev/null
+
+      - name: Kitoblar ma'lumoti
+        if: env.SKIP != '1'
+        run: python3 sayt/extract.py catalog.json /tmp/pdfs /tmp/data.json cache/data.json
+
+      - name: Saytni yasash
+        if: env.SKIP != '1'
+        run: |
+          python3 sayt/build.py /tmp/data.json news.json covers out
+          cp /tmp/data.json out/build-data.json
+          echo "$H" > out/build-hash.txt
+
+      - name: sayt shoxchasiga joylash
+        if: env.SKIP != '1'
+        run: |
+          cd out
+          git init -q -b sayt
+          git add -A
+          git -c user.name="Kutubxonamiz" -c user.email="noreply@kutubxonamiz.uz" commit -qm "Sayt yangilandi"
+          git push -qf "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" sayt
