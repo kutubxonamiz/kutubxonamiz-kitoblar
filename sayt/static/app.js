@@ -48,7 +48,7 @@
   if (cont) {
     var last = store.get('last', null);
     if (last && last.href) {
-      cont.querySelector('img').src = last.cover;
+      
       cont.querySelector('img').alt = last.title;
       cont.querySelector('.ct').textContent = last.title;
       cont.querySelector('a').href = last.href;
@@ -59,6 +59,16 @@
       } else { cont.querySelector('.prog').style.display = 'none'; cont.querySelector('.cp').textContent = ''; }
       cont.hidden = false;
       var alt = document.getElementById('continue-alt'); if (alt) alt.hidden = true;
+    }
+  }
+
+  // Sekin paydo bo'lish (harakat o'chirilgan bo'lsa ishlamaydi)
+  var rvs = document.querySelectorAll('.rv');
+  if (rvs.length) {
+    if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) { rvs.forEach(function (e) { e.classList.add('in'); }); }
+    else {
+      var rio = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); rio.unobserve(e.target); } }); }, { rootMargin: '0px 0px -8% 0px' });
+      rvs.forEach(function (e) { rio.observe(e); });
     }
   }
 
@@ -107,7 +117,7 @@
       var g = document.createElement('div'); g.className = 'grid';
       res.forEach(function (b) {
         var a = document.createElement('a'); a.className = 'bk'; a.href = b.u;
-        var im = document.createElement('img'); im.src = b.c; im.alt = b.t; im.loading = 'lazy';
+        var im = document.createElement('span'); im.className = 'book'; var ii = document.createElement('img'); ii.src = b.c; ii.alt = b.t; ii.loading = 'lazy'; im.appendChild(ii);
         var t = document.createElement('div'); t.className = 't'; t.textContent = b.t;
         var m = document.createElement('div'); m.className = 'm'; m.textContent = b.k;
         a.appendChild(im); a.appendChild(t); a.appendChild(m); g.appendChild(a);
@@ -130,7 +140,7 @@
       document.getElementById('saved-empty').hidden = true;
       list.forEach(function (b) {
         var a = document.createElement('a'); a.className = 'bk'; a.href = b.u;
-        var im = document.createElement('img'); im.src = b.c; im.alt = b.t; im.loading = 'lazy';
+        var im = document.createElement('span'); im.className = 'book'; var ii = document.createElement('img'); ii.src = b.c; ii.alt = b.t; ii.loading = 'lazy'; im.appendChild(ii);
         var t = document.createElement('div'); t.className = 't'; t.textContent = b.t;
         a.appendChild(im); a.appendChild(t); sv.appendChild(a);
       });
@@ -157,7 +167,7 @@
       var g = document.createElement('div'); g.className = 'grid';
       pick.forEach(function (b) {
         var a = document.createElement('a'); a.className = 'bk'; a.href = b.u;
-        var im = document.createElement('img'); im.src = b.c; im.alt = b.t; im.loading = 'lazy';
+        var im = document.createElement('span'); im.className = 'book'; var ii = document.createElement('img'); ii.src = b.c; ii.alt = b.t; ii.loading = 'lazy'; im.appendChild(ii);
         var t = document.createElement('div'); t.className = 't'; t.textContent = b.t;
         var m = document.createElement('div'); m.className = 'm'; m.textContent = b.pages ? b.pages + ' bet' : '';
         a.appendChild(im); a.appendChild(t); a.appendChild(m); g.appendChild(a);

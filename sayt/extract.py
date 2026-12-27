@@ -6,6 +6,7 @@ CAT = sys.argv[1]          # catalog.json
 PDF = sys.argv[2]          # PDF va .txt papkasi
 OUT = sys.argv[3]          # chiqish: data.json
 CACHE = sys.argv[4] if len(sys.argv) > 4 else ''   # oldingi data.json (ixtiyoriy)
+EXTRACT_VERSION = 2
 GHR = 'https://github.com/kutubxonamiz/kutubxonamiz-kitoblar/releases/download/kitoblar'
 
 def ensure_text(pid):
@@ -97,6 +98,20 @@ def toc(pid):
 
 HEAD = re.compile(r"^\s*(Muqaddima|Kirish|So'z boshi|Debocha|Mukaddima|Сўз боши|Муқаддима|Кириш|Дебоча)\s*$", re.I)
 
+_HDR = {}
+def headers(pid):
+    if pid in _HDR:
+        return _HDR[pid]
+    p = f'{PDF}/{pid}.raw.txt'
+    cnt = {}
+    if os.path.exists(p):
+        for l in open(p, encoding='utf-8', errors='ignore').read().replace('\f', '\n').split('\n'):
+            l = norm(l)
+            if 2 < len(l) < 70:
+                cnt[l] = cnt.get(l, 0) + 1
+    _HDR[pid] = {k for k, v in cnt.items() if v >= 5}
+    return _HDR[pid]
+
 def excerpt(pid):
     p = f'{PDF}/{pid}.raw.txt'
     if not os.path.exists(p):
@@ -124,8 +139,9 @@ def excerpt(pid):
     if start is None:
         return ''
     out = []
+    hd = headers(pid)
     for l in lines[start:start + 80]:
-        if not l or AR.search(l) or re.fullmatch(r'\d{1,4}', l):
+        if not l or AR.search(l) or re.fullmatch(r'\d{1,4}', l) or l in hd or re.fullmatch(r'\d{1,4}\s+.{0,60}', l) and l.split(' ', 1)[1] in hd:
             continue
         out.append(l)
         if sum(len(x) for x in out) > 1500:
@@ -133,9 +149,9 @@ def excerpt(pid):
     s = ' '.join(out)
     s = re.sub(r'(\w)- (\w)', r'\1\2', s)
     s = re.sub(r'\s+', ' ', s).strip()
-    if len(s) > 900:
-        cut = s[:900]
-        k = max(cut.rfind('. '), cut.rfind('! '), cut.rfind('? '))
+    if len(s) > 620:
+        cut = s[:620]
+        k = max(cut.rfind('. '), cut.rfind('! '), cut.rfind('? '), cut.rfind('». '), cut.rfind('.» '))
         s = cut[:k + 1] if k > 300 else cut + '…'
     return s
 
@@ -186,11 +202,13 @@ def para_fallback(pid):
         return ''
     pg = open(p, encoding='utf-8', errors='ignore').read().split('\f')[1:80]
     for page in pg:
+        hd = headers(pid)
         for par in re.split(r'\n\s*\n', page):
+            par = '\n'.join(x for x in par.split('\n') if norm(x) not in hd and not re.fullmatch(r'\s*\d{1,4}\s*', x))
             t = norm(re.sub(r'(\w)-\n(\w)', r'\1\2', par))
             if len(t) > 260 and not AR.search(t) and not re.search(r'\.{4,}|ISBN|УДК|UO.K|KBK|ББК|©', t):
-                if len(t) > 900:
-                    cut = t[:900]; k = max(cut.rfind('. '), cut.rfind('! '), cut.rfind('? '))
+                if len(t) > 620:
+                    cut = t[:620]; k = max(cut.rfind('. '), cut.rfind('! '), cut.rfind('? '), cut.rfind('». '), cut.rfind('.» '))
                     t = cut[:k + 1] if k > 300 else cut + '…'
                 return t
     return ''
@@ -250,8 +268,9 @@ def main():
     if CACHE and os.path.exists(CACHE):
         try:
             oj = json.load(open(CACHE))
-            old = {x['id']: x for x in oj.get('books', [])}
-            old_hik = oj.get('hikmatlar', [])
+            if oj.get('v') == EXTRACT_VERSION:
+                old = {x['id']: x for x in oj.get('books', [])}
+                old_hik = oj.get('hikmatlar', [])
         except Exception:
             old = {}
     data = []
@@ -288,6 +307,6 @@ def main():
                 h['bt'] = b['title']
             hik += hk
     print('hikmatlar:', len(hik), file=sys.stderr)
-    json.dump({'books': data, 'hikmatlar': hik, 'app': cat.get('app', {})}, open(OUT, 'w'), ensure_ascii=False)
+    json.dump({'v': EXTRACT_VERSION, 'books': data, 'hikmatlar': hik, 'app': cat.get('app', {})}, open(OUT, 'w'), ensure_ascii=False)
 
 main()

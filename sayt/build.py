@@ -145,21 +145,42 @@ def book_url(p, rel, lang='lotin'):
     return f'{rel}{"kirill/" if lang == "kirill" else ""}kitob/{p["slug"]}/'
 
 # ---------- sahifa qolipi ----------
+
+# ---------- belgilar ----------
+def svg(d, s=20, w=2):
+    return f'<svg width="{s}" height="{s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="{w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{d}</svg>'
 ICON = {
-    'tg': '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m21 4-18 7 6 2 2 6 3-4 5 4z"/></svg>',
-    'read': '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 5h7a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H2zM22 5h-7a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h8z"/></svg>',
-    'dl': '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 20h16"/></svg>',
-    'save': '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 4h12v17l-6-4-6 4z"/></svg>',
-    'share': '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>',
-    'search': '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>',
-    'menu': '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>',
+    'tg': svg('<path d="m21 4-18 7 6 2 2 6 3-4 5 4z"/>', 18),
+    'read': svg('<path d="M2 5h7a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H2zM22 5h-7a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h8z"/>', 18),
+    'dl': svg('<path d="M12 3v12m-5-5 5 5 5-5M4 20h16"/>', 18),
+    'save': svg('<path d="M6 4h12v17l-6-4-6 4z"/>'),
+    'share': svg('<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/>'),
+    'search': svg('<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>', 20, 2.2),
+    'menu': svg('<path d="M4 7h16M4 12h16M4 17h10"/>'),
+    'arrow': svg('<path d="M5 12h14m-6-6 6 6-6 6"/>', 18),
+    'phone': svg('<rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/>', 22),
+    'quiz': svg('<circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17h.01"/>', 22),
 }
-LEAF = '<svg class="leaf" viewBox="0 0 200 200" fill="none" stroke="#3F4C20" stroke-width="2" aria-hidden="true"><path d="M100 190V60"/><path d="M100 120c-30-10-50-30-55-60 30 5 50 25 55 60z"/><path d="M100 95c25-10 45-30 50-60-28 6-46 26-50 60z"/><path d="M100 150c22-6 40-20 48-44-24 2-42 18-48 44z"/><path d="M100 70c-18-8-30-24-32-46 18 6 30 22 32 46z"/></svg>'
+TOPIC_ICON = {
+    'book': '<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19a2 2 0 0 1 2-2h13"/>',
+    'star': '<path d="M12 2l2.9 6.9L22 10l-5.5 4.7L18 22l-6-3.8L6 22l1.5-7.3L2 10l7.1-1.1z"/>',
+    'heart': '<path d="M12 21s-8-5.3-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.7-8 11-8 11z"/>',
+    'leaf': '<path d="M5 19c8 0 14-6 14-15-9 0-15 6-15 14z"/><path d="M5 19 13 11"/>',
+    'shield': '<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/>',
+    'moon': '<path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/>',
+    'chat': '<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/>',
+    'compass': '<circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/>',
+    'cloud': '<path d="M7 18a5 5 0 1 1 1-9.9A6 6 0 0 1 19 10a4 4 0 0 1-1 8z"/>',
+    'cap': '<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/>',
+    'scale': '<path d="M12 3v18M5 7h14M5 7l-3 7a3 3 0 0 0 6 0zM19 7l-3 7a3 3 0 0 0 6 0z"/>',
+    'scroll': '<path d="M8 3h11v14a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3v-1h11v1a3 3 0 0 0 3 3"/><path d="M8 3a3 3 0 0 0-3 3v10"/>',
+}
+ORN = '<svg class="orn" width="120" height="22" viewBox="0 0 120 22" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M0 11h44M76 11h44"/><path d="M60 2l4.5 9L60 20l-4.5-9z"/><path d="M50 11l5-4 5 4-5 4zM60 11l5-4 5 4-5 4z"/></svg>'
 BNAV_ICONS = {
     'home': 'M3 11 12 4l9 7v9h-6v-6H9v6H3z', 'books': 'M5 4h10a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h10',
     'search': 'M11 4a7 7 0 1 1 0 14 7 7 0 0 1 0-14zM20 20l-3.5-3.5', 'saved': 'M6 4h12v17l-6-4-6 4z', 'hikmat': 'M12 3c3 4 5 7 5 10a5 5 0 0 1-10 0c0-3 2-6 5-10z'}
 
-def social_links(cls='btn btn-line'):
+def social_links(cls='btn btn-ghost'):
     out = []
     for k, label in (('telegram', 'Telegram'), ('instagram', 'Instagram'), ('youtube', 'YouTube')):
         if LINKS[k]:
@@ -179,24 +200,23 @@ def page(path, title, desc, body, *, lang='lotin', active='', alt=None, jsonld=N
         alt_links = (f'<link rel="alternate" hreflang="uz" href="{SITE}/{lat}">'
                      f'<link rel="alternate" hreflang="uz-Cyrl" href="{SITE}/{cyr}">'
                      f'<link rel="alternate" hreflang="x-default" href="{SITE}/{lat}">')
-    nav_items = [('', 'Kitoblar', 'kitoblar/'), ('turkum', 'Turkumlar', 'turkumlar/'), ('mavzu', "Bo'limlar", 'bolimlar/'),
+    nav_items = [('kitoblar', 'Kitoblar', 'kitoblar/'), ('turkum', 'Turkumlar', 'turkumlar/'), ('mavzu', "Bo'limlar", 'bolimlar/'),
                  ('hikmat', 'Hikmatlar', 'hikmatlar/'), ('yangilik', 'Yangiliklar', 'yangiliklar/'), ('ilova', 'Ilova', 'ilova/')]
-    navh = ''.join(f'<a href="{rel}{h}"{" aria-current=page" if active == k else ""}>{K(t)}</a>' for k, t, h in nav_items[1:])
-    navh = f'<a href="{rel}kitoblar/"{" aria-current=page" if active == "kitoblar" else ""}>{K("Kitoblar")}</a>' + navh
-    if alt:
-        segl = f'<div class="seg" role="group" aria-label="Yozuv"><a href="{rel}{alt[0]}"{" aria-current=true" if lang == "lotin" else ""}>Lotin</a><a href="{rel}{alt[1]}"{" aria-current=true" if lang == "kirill" else ""}>Кирилл</a></div>'
-    else:
-        segl = f'<div class="seg" role="group" aria-label="Yozuv"><a href="{rel}"{" aria-current=true" if lang == "lotin" else ""}>Lotin</a><a href="{rel}kirill/"{" aria-current=true" if lang == "kirill" else ""}>Кирилл</a></div>'
-    tg = f'<a class="btn btn-gold tg" href="{esc(LINKS["telegram"])}" rel="noopener" target="_blank">{ICON["tg"]}Telegram</a>' if LINKS['telegram'] else ''
-    bn = [('home', 'Bosh', ''), ('books', 'Kitoblar', 'kitoblar/'), ('search', 'Qidiruv', 'qidiruv/'), ('saved', 'Saqlangan', 'saqlangan/'), ('hikmat', 'Hikmat', 'hikmatlar/')]
+    navh = ''.join(f'<a href="{rel}{h}"{" aria-current=page" if active == k else ""}>{K(t)}</a>' for k, t, h in nav_items)
+    a0, a1 = alt if alt else ('', 'kirill/')
+    segl = f'<div class="seg" role="group" aria-label="Yozuv"><a href="{rel}{a0}"{" aria-current=true" if lang == "lotin" else ""}>Lotin</a><a href="{rel}{a1}"{" aria-current=true" if lang == "kirill" else ""}>Кирилл</a></div>'
+    tg = f'<a class="btn btn-gold" href="{esc(LINKS["telegram"])}" rel="noopener" target="_blank" style="min-height:42px;padding:9px 16px">{ICON["tg"]}Telegram</a>' if LINKS['telegram'] else ''
+    bn = [('home', 'Bosh', 'kirill/' if lang == 'kirill' else ''), ('books', 'Kitoblar', 'kirill/kitoblar/' if lang == 'kirill' else 'kitoblar/'), ('search', 'Qidiruv', 'qidiruv/'), ('saved', 'Saqlangan', 'saqlangan/'), ('hikmat', 'Hikmat', 'hikmatlar/')]
     bnav = ''.join(f'<a href="{rel}{h}"{" aria-current=page" if active == k or (k == "books" and active == "kitoblar") else ""}><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="{BNAV_ICONS[k]}"/></svg>{K(t)}</a>' for k, t, h in bn)
     ld = ''
     for j in (jsonld or []):
         ld += '<script type="application/ld+json">' + json.dumps(j, ensure_ascii=False).replace('</', '<\\/') + '</script>'
     img = image or SITE + '/static/og.jpg'
-    ttl = title if 'Zaytun' in title else f'{title} — Zaytun nashriyoti'
+    ttl = title if 'Zaytun' in title or 'Зайтун' in title else f'{title} — Zaytun nashriyoti'
+    cats_f = ''.join(f'<a href="{rel}bolim/{CAT_SLUG[c]}/">{esc(K(cat_label(c)))}</a>' for c in CATS[:6])
+    soc = ''.join(f'<a href="{esc(LINKS[k])}" rel="noopener" target="_blank">{n}</a>' for k, n in (('telegram', 'Telegram'), ('instagram', 'Instagram'), ('youtube', 'YouTube')) if LINKS[k])
     return f'''<!doctype html>
-<html lang="{hl}">
+<html lang="{hl}" class="no-js">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -209,28 +229,39 @@ def page(path, title, desc, body, *, lang='lotin', active='', alt=None, jsonld=N
 <meta property="og:title" content="{esc(ttl)}"><meta property="og:description" content="{esc(desc)}">
 <meta property="og:url" content="{esc(canonical)}"><meta property="og:image" content="{esc(img)}">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#2F3A17">
+<meta name="theme-color" content="#1B200F">
 <link rel="icon" href="{rel}static/logo-64.png">
 <link rel="apple-touch-icon" href="{rel}static/logo-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{rel}static/style.css">
-{'<style>h1,h2,h3,.sg,.quote,.brand b,.stat .v,.toc li .p,.hk blockquote{font-family:Inter,system-ui,sans-serif!important}</style>' if lang == 'kirill' else ''}
+<script>document.documentElement.classList.remove('no-js')</script>
 {ld}
 </head>
 <body>
 <a class="skip" href="#main">{K("Asosiy qismga o'tish")}</a>
-<header class="top wrap">
-  <div class="bar">
-    <a class="brand" href="{rel}{'kirill/' if lang == 'kirill' else ''}"><img src="{rel}static/logo-88.png" alt="" width="44" height="44"><span><b>{K("Zaytun nashriyoti")}</b><small>{K("Onlayn kutubxona")}</small></span></a>
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="{rel}{'kirill/' if lang == 'kirill' else ''}"><img src="{rel}static/logo-88.png" alt="" width="46" height="46"><span><b>{K("Zaytun nashriyoti")}</b><small>{K("Onlayn kutubxona")}</small></span></a>
     <nav class="nav" aria-label="{K('Asosiy menyu')}">{navh}</nav>
     <div class="tools">{segl}{tg}<button class="menu-btn" aria-label="{K('Menyu')}" aria-expanded="false">{ICON['menu']}</button></div>
   </div>
 </header>
-<main id="main" class="wrap">
+<main id="main">
 {body}
 </main>
-<footer class="f wrap"><span>© {TODAY.year} {K("Zaytun nashriyoti. Kitoblar bepul tarqatiladi.")}</span><span><a href="{rel}biz-haqimizda/">{K("Biz haqimizda")}</a> · <a href="{rel}qidiruv/">{K("Qidiruv")}</a> · <a href="{rel}sitemap.xml">Sitemap</a></span></footer>
+<footer class="f">
+  <div class="wrap">
+    <div class="fgrid">
+      <div><a class="brand" href="{rel}"><img src="{rel}static/logo-88.png" alt="" width="46" height="46"><span><b>{K("Zaytun nashriyoti")}</b><small>{K("Onlayn kutubxona")}</small></span></a>
+      <p style="margin-top:16px;font-size:15px;max-width:320px">{K("Islomiy kitoblar o'zbek tilida, lotin va kirill yozuvida. Barchasi bepul.")}</p></div>
+      <div><h4>{K("Kutubxona")}</h4><a href="{rel}kitoblar/">{K("Barcha kitoblar")}</a><a href="{rel}turkumlar/">{K("Turkumlar")}</a><a href="{rel}hikmatlar/">{K("Hikmatlar")}</a><a href="{rel}tanlash/">{K("Qaysi kitobdan boshlay?")}</a></div>
+      <div><h4>{K("Bo'limlar")}</h4>{cats_f}</div>
+      <div><h4>{K("Nashriyot")}</h4><a href="{rel}biz-haqimizda/">{K("Biz haqimizda")}</a><a href="{rel}yangiliklar/">{K("Yangiliklar")}</a><a href="{rel}ilova/">{K("Kutubxonamiz ilovasi")}</a>{soc}</div>
+    </div>
+    <div class="fbot"><span>© {TODAY.year} {K("Zaytun nashriyoti. Kitoblar bepul tarqatiladi.")}</span><span><a href="{rel}qidiruv/" style="color:inherit">{K("Qidiruv")}</a> · <a href="{rel}sitemap.xml" style="color:inherit">Sitemap</a></span></div>
+  </div>
+</footer>
 <nav class="bnav" aria-label="{K('Pastki menyu')}">{bnav}</nav>
 <script src="{rel}static/app.js" defer></script>
 </body>
@@ -242,7 +273,7 @@ def write(path, content):
     if PREVIEW and fp.endswith('.html'):
         content = re.sub(r'(href="(?!https?:|#|mailto:)[^"]*?/)(#[^"]*)?"', lambda m: m.group(1) + 'index.html' + (m.group(2) or '') + '"', content)
         content = re.sub(r'href=""', 'href="index.html"', content)
-        content = content.replace('<meta name="description"', '<meta name="claude:search" content="Zaytun nashriyoti onlayn kutubxonasi sayti: islomiy kitoblar katalogi, kitob sahifalari, hikmatlar, qidiruv. Zaytun rangidagi bento uslubidagi sayt namunasi."><meta name="description"', 1)
+        content = content.replace('<meta name="description"', '<meta name="claude:search" content="Zaytun nashriyoti onlayn kutubxonasi sayti namunasi: islomiy kitoblar katalogi, kitob sahifalari, hikmatlar va qidiruv. To‘q zaytun rangli, oltin bezakli, kitob muqovalari ko‘rsatilgan zamonaviy sayt."><meta name="description"', 1)
     with open(fp, 'w', encoding='utf-8') as f:
         f.write(content)
 
@@ -254,34 +285,41 @@ ORG = {'@type': 'Organization', '@id': SITE + '/#org', 'name': 'Zaytun nashriyot
        'sameAs': [v for v in LINKS.values() if v]}
 AUTHOR = {'@type': 'Person', 'name': 'Abu Yahyo'}
 
+def bookimg(b, rel, eager=False, w=300):
+    return f'<span class="book"><img src="{cover_url(b, rel)}" alt="{esc(b["title"])} muqovasi" width="{w}" height="{int(w * 1.42)}"{"" if eager else " loading=lazy"}></span>'
+
 def book_card(p, rel, lang='lotin'):
     b = p['L'] if lang == 'lotin' or not p['K'] else p['K']
     meta = cat_label(p['cat']) if lang == 'lotin' else kir(cat_label(p['cat']))
-    return (f'<a class="bk" href="{book_url(p, rel, lang)}" data-c="{CAT_SLUG[p["cat"]]}">'
-            f'<img src="{cover_url(b, rel)}" alt="{esc(b["title"])} muqovasi" loading="lazy" width="300" height="426">'
+    return (f'<a class="bk" href="{book_url(p, rel, lang)}" data-c="{CAT_SLUG[p["cat"]]}">{bookimg(b, rel)}'
             f'<div class="t">{esc(b["title"])}</div><div class="m">{esc(meta)}</div></a>')
 
-def steps_bar(total, done, on, off):
-    return f'<div class="steps" style="grid-template-columns:repeat({total},minmax(0,1fr))" aria-label="{total} tadan {done} tasi chiqdi">' + ''.join(
-        f'<span style="background:{on if i < done else off}"></span>' for i in range(total)) + '</div>'
+def phead(kick, h1, lead, crumbs='', extra=''):
+    return f'''<section class="dark phead"><div class="wrap">{crumbs}<div class="kick">{esc(kick)}</div><h1>{esc(h1)}</h1><p class="lead">{esc(lead)}</p>{extra}</div></section>'''
 
-TOPICS = [  # mavzu nomi, bo'lim yoki qidiruv
-    ("Yusuf alayhissalom qissasi", 'turkum/qissalarning-gozali/'),
-    ("Allohning ismlari va sifatlari", 'turkum/asmaul-husna/'),
-    ("Ayollar uchun", 'bolim/ayol-va-qizlar-uchun/'),
-    ("Hikmatlar", 'hikmatlar/'),
-    ("Shayton va vasvasa", 'turkum/iblisning-nayranglari/'),
-    ("Ramazon", 'bolim/ramazon/'),
-    ("Suhbat odobi", 'bolim/odob/'),
-    ("Siyrat va siyosat", 'bolim/siyosat/'),
-    ("Tush tabiri", 'bolim/tushlar/'),
-    ("Ilm talabi", 'bolim/tolibi-ilmlar-uchun/'),
-    ("Fatvolar", 'kitob/muslima-ayolga-tegishli-fatvolar/'),
-    ("Konstitutsiya va islom", 'kitob/konstitutsiya-islom-kozoynagida/'),
+def crumbs_html(items):
+    out = []
+    for i, (t, h) in enumerate(items):
+        out.append(f'<span>{esc(t)}</span>' if h is None else f'<a href="{h}">{esc(t)}</a>')
+    return '<nav class="crumbs" aria-label="Yo‘l">' + ' / '.join(out) + '</nav>'
+
+TOPICS = [  # nom, havola, belgi
+    ("Yusuf alayhissalom qissasi", 'turkum/qissalarning-gozali/', 'book'),
+    ("Allohning ismlari va sifatlari", 'turkum/asmaul-husna/', 'star'),
+    ("Ayollar va qizlar uchun", 'bolim/ayol-va-qizlar-uchun/', 'heart'),
+    ("Hikmatlar va ibratlar", 'hikmatlar/', 'leaf'),
+    ("Shayton va vasvasa", 'turkum/iblisning-nayranglari/', 'shield'),
+    ("Ramazon", 'bolim/ramazon/', 'moon'),
+    ("Suhbat odobi", 'bolim/odob/', 'chat'),
+    ("Siyrat va siyosat", 'bolim/siyosat/', 'compass'),
+    ("Tush tabiri", 'bolim/tushlar/', 'cloud'),
+    ("Ilm talabi", 'bolim/tolibi-ilmlar-uchun/', 'cap'),
+    ("Fatvolar", 'kitob/muslima-ayolga-tegishli-fatvolar/', 'scale'),
+    ("Xotiralar", 'turkum/xotiralar/', 'scroll'),
 ]
 
-def faq_block(items, K=lambda s: s):
-    return '<div class="cols2 faq">' + ''.join(f'<details><summary>{esc(K(q))}</summary><p>{esc(K(a))}</p></details>' for q, a in items) + '</div>'
+def faq_block(items):
+    return '<div class="faq">' + ''.join(f'<details><summary>{esc(q)}</summary><p>{esc(a)}</p></details>' for q, a in items) + '</div>'
 
 FAQ = [
     ('Kitoblar pullikmi?', "Yo'q. Zaytun nashriyotining barcha kitoblari bepul: o'qish ham, PDF yuklab olish ham."),
@@ -294,8 +332,6 @@ FAQ = [
 
 # ====================================================================
 os.makedirs(OUT, exist_ok=True)
-
-# --- statik fayllar
 shutil.copytree(os.path.join(os.path.dirname(__file__), 'static'), os.path.join(OUT, 'static'), dirs_exist_ok=True)
 os.makedirs(os.path.join(OUT, 'covers'), exist_ok=True)
 _nd = os.path.join(os.path.dirname(NEWS), 'news')
@@ -306,7 +342,6 @@ for b in BOOKS:
     if os.path.exists(src):
         shutil.copy(src, os.path.join(OUT, 'covers', b['id'] + '.jpg'))
 
-# --- qidiruv va yordamchi json
 search = []
 for p in PAIRS:
     for lang in ('lotin', 'kirill'):
@@ -330,123 +365,123 @@ def hikmat_today():
     day = (datetime.date.today() - datetime.date(1970, 1, 1)).days
     return hik_json[day % len(hik_json)] if hik_json else None
 
+def progress(total, done):
+    return '<div class="progress" aria-label="' + f'{total} tadan {done} tasi chiqdi">' + ''.join(f'<span class="{"on" if i < done else ""}"></span>' for i in range(total)) + '</div>'
+
 # ===================== BOSH SAHIFA =====================
 def home(lang='lotin'):
     rel = '' if lang == 'lotin' else '../'
     K = (lambda s: kir(s)) if lang == 'kirill' else (lambda s: s)
+    pick = lambda p: p['L'] if lang == 'lotin' else (p['K'] or p['L'])
     newest = PAIRS[0]
-    nb = newest['L'] if lang == 'lotin' else (newest['K'] or newest['L'])
-    h = hikmat_today()
+    nb = pick(newest)
     n_books = len(PAIRS)
-    # turkum kartalari
-    def series_card(name, cls, kickcls, link_color, slug):
+    h = hikmat_today()
+    lessons = ''.join(f'<li><b>{esc(t["t"].split(":")[0])}</b><span>{esc(t["t"].split(":", 1)[1].strip() if ":" in t["t"] else t["t"])}</span></li>' for t in (nb.get('toc') or [])[:4])
+    def ser_block(name, cls):
         items = SERIES.get(name, [])
         if not items:
             return ''
-        first, last = items[0][1], items[-1][1]
         plan = SERIES_PLAN.get(name, len(items))
-        fb = first['L'] if lang == 'lotin' else (first['K'] or first['L'])
-        lb = last['L'] if lang == 'lotin' else (last['K'] or last['L'])
-        on, off = ('#5F7029', '#C9CFA6') if 'olive' in cls else ('#B88E22', '#E8D59A')
         word = 'kitob' if 'Qissa' in name else 'jild'
-        return f'''<section class="c {cls} s6 series">
-  <div class="covs"><img src="{cover_url(fb, rel)}" alt="{esc(fb['title'])}" loading="lazy"><img src="{cover_url(lb, rel)}" alt="{esc(lb['title'])}" loading="lazy"></div>
-  <div style="flex:1;min-width:0">
-    <div class="kick" style="color:{kickcls}">{K('Turkum')}</div>
-    <h2 class="h2" style="margin:6px 0">{esc(K(name))}</h2>
-    <p class="muted" style="margin:0">{esc(K(SERIES_DESC.get(name, '')))}. {K(f"{plan} {word}dan {len(items)} tasi chiqdi.")}</p>
-    {steps_bar(plan, len(items), on, off)}
-    <a href="{rel}{'kirill/' if lang == 'kirill' else ''}turkum/{slugify(name)}/" style="font-weight:700;color:{link_color}">{K(f"{len(items)} ta {word}ni ko'rish")} →</a>
-  </div>
-</section>'''
-    topics = ''.join(f'<a class="chip" href="{rel}{t[1]}">{esc(K(t[0]))}</a>' for t in TOPICS)
-    tabs = f'<a class="chip" href="#" data-cat="*" aria-current="true">{K("Hammasi")}</a>' + ''.join(
+        books = ''.join(f'<a href="{book_url(sp, rel, lang)}" title="{esc(pick(sp)["title"])}"><i>{n}</i>{bookimg(pick(sp), rel, w=92)}</a>' for n, sp in items)
+        return f'''<article class="ser {cls} rv">
+  <div class="kick">{K("Turkum")}</div>
+  <h3>{esc(K(name))}</h3>
+  <p>{esc(K(SERIES_DESC.get(name, '')))}</p>
+  <div class="meta">{progress(plan, len(items))}<a class="more" href="{rel}{'kirill/' if lang == 'kirill' else ''}turkum/{slugify(name)}/">{K(f"{plan} {word}dan {len(items)} tasi")} {ICON['arrow']}</a></div>
+  <div class="shelf">{books}</div><div class="ledge"></div>
+</article>'''
+    topics = ''.join(f'<a class="topic rv" href="{rel}{t[1]}"><i>{svg(TOPIC_ICON[t[2]], 22, 1.8)}</i><span><b>{esc(K(t[0]))}</b></span></a>' for t in TOPICS)
+    tabs = f'<a class="chip" href="#" data-cat="*" aria-current="true">{K("Hammasi")} <b>{n_books}</b></a>' + ''.join(
         f'<a class="chip" href="{rel}bolim/{CAT_SLUG[c]}/" data-cat="{CAT_SLUG[c]}">{esc(K(cat_label(c)))}</a>' for c in CATS)
     cards = ''.join(book_card(p, rel, lang) for p in PAIRS)
-    news = ''.join(f'<a href="{rel}yangiliklar/{n["id"]}/"><img src="{rel}{esc(n["cover"])}" alt="" loading="lazy"><div class="d">{uzdate(n["date"])}</div><div class="t">{esc(n["title"])}</div></a>' for n in NEWS_ITEMS[:3])
-    hk_html = ''
+    news = ''.join(f'<a class="rv" href="{rel}yangiliklar/{n["id"]}/"><img src="{rel}{esc(n["cover"])}" alt="" loading="lazy"><div class="tx"><div class="d">{uzdate(n["date"])}</div><div class="t">{esc(n["title"])}</div></div></a>' for n in NEWS_ITEMS[:3])
+    hk = ''
     if h:
-        hk_html = f'''<section class="c goldsoft s7" id="hikmat" data-src="{rel}hikmat.json" style="display:flex;flex-direction:column;gap:12px">
-  <div style="display:flex;justify-content:space-between;align-items:center"><span class="kick" style="color:var(--gold-txt)">{K('Bugungi hikmat')}</span><a href="{rel}hikmatlar/" style="font-size:14px;font-weight:600;color:var(--gold-link)">{K('Barcha hikmatlar')} →</a></div>
-  <blockquote class="quote">“{esc(h['q'])}”</blockquote>
-  <div style="font-size:14px;color:#5E4E1E"><span class="hw">{esc(h['who'])}</span> · <a class="hb" href="{h['href'][1:] if not rel else rel + h['href'][1:]}" style="color:var(--gold-link);font-weight:600">{esc(h['bt'])}, {h['n']}-hikmat</a></div>
-</section>'''
-    tg = LINKS['telegram']
+        hk = f'''<section class="dark hik" id="hikmat" data-src="{rel}hikmat.json"><div class="wrap">
+  <div class="kick">{K("Bugungi hikmat")}</div>
+  {ORN}
+  <blockquote>“{esc(h["q"])}”</blockquote>
+  <div class="who"><span class="hw">{esc(h["who"])}</span> · <a class="hb" href="{rel}{h["href"][1:]}">{esc(h["bt"])}, {h["n"]}-hikmat</a></div>
+  <div class="acts"><a class="btn btn-ghost" href="{rel}hikmatlar/">{K("Barcha hikmatlar")} · {len(HIK)}</a></div>
+</div></section>'''
+    total_ed = sum(1 for p in PAIRS for x in (p['L'], p['K']) if x)
     body = f'''
-<div class="bento">
-  <section class="c dark s8 hero">
-    {LEAF}
-    <div style="position:relative">
-      <span class="pill">{K("Ro'yxatdan o'tish shart emas · hammasi bepul")}</span>
-      <h1 class="h-big">{K("Har bir savolingizga — bir kitob")}</h1>
-      <p class="lead">{K(f"Zaytun nashriyotining {n_books} ta kitobi lotin va kirill yozuvida. Brauzerda o'qing yoki PDF yuklab oling.")}</p>
-    </div>
-    <form class="hsearch" action="{rel}qidiruv/" method="get" role="search" style="position:relative">
-      <label for="qh" style="display:block;font-size:13px;color:#CFD2B4;margin-bottom:8px">{K("Nimani o'qimoqchisiz?")}</label>
-      <div class="search"><input id="qh" name="q" placeholder="{K('Masalan: sabr haqida, Yusuf qissasi, ayollar fiqhi')}" autocomplete="off"><button class="btn btn-gold" type="submit">{K('Topish')}</button></div>
-      <div class="hint">{K("Ko'p qidirilgan:")} <a href="{rel}turkum/asmaul-husna/">{K('Allohning ismlari')}</a> · <a href="{rel}turkum/qissalarning-gozali/">{K('Yusuf qissasi')}</a> · <a href="{rel}bolim/ramazon/">Ramazon</a></div>
-    </form>
-  </section>
-  <section class="c gold s4 newbook">
-    <img class="cov" src="{cover_url(nb, rel)}" alt="{esc(nb['title'])} muqovasi" width="190" height="270">
-    <div>
-      <div class="kick" style="color:#3A3110">{K('Yangi')} · {uzdate(newest['added'])}</div>
-      <h2>{esc(nb['title'])}</h2>
-      <p style="margin:0;font-size:15px;color:#3A3110">{esc(nb.get('description') or '')}{(' · ' + str(nb['pages']) + ' ' + K('bet')) if nb.get('pages') else ''}</p>
-      <a class="btn btn-ink" href="{book_url(newest, rel, lang)}">{K("Kitobni ochish")}</a>
-    </div>
-  </section>
+<section class="hero">
+  <div class="wrap">
+    <div class="eyebrow">{K("Zaytun nashriyoti · onlayn kutubxona")}</div>
+    <h1>{K("Ilm daraxti —")} <em>{K("har bir sahifada")}</em></h1>
+    <p class="lead">{K(f"Zaytun nashriyotining {n_books} ta islomiy kitobi lotin va kirill yozuvida. Ro'yxatdan o'tmasdan o'qing yoki PDF yuklab oling — hammasi bepul.")}</p>
+    <form class="search" action="{rel}qidiruv/" method="get" role="search"><label for="qh" class="vh">{K("Qidirish")}</label><input id="qh" name="q" placeholder="{K('Kitob yoki mavzu: sabr, Yusuf qissasi, ayollar fiqhi…')}" autocomplete="off"><button class="btn btn-gold" type="submit">{ICON['search']}<span>{K("Topish")}</span></button></form>
+    <div class="hint">{K("Ko'p qidirilgan:")} <a href="{rel}turkum/asmaul-husna/">{K("Allohning ismlari")}</a><a href="{rel}turkum/qissalarning-gozali/">{K("Yusuf qissasi")}</a><a href="{rel}bolim/ramazon/">Ramazon</a><a href="{rel}hikmatlar/">{K("Hikmatlar")}</a></div>
+  </div>
+</section>
+<section class="stats"><div class="wrap">
+  <div class="stat"><b>{n_books}</b><span>{K("kitob")}</span></div>
+  <div class="stat"><b>{total_ed}</b><span>{K("nashr: lotin va kirill")}</span></div>
+  <div class="stat"><b>{len(HIK)}</b><span>{K("hikmat")}</span></div>
+  <div class="stat"><b>0 {K("so'm")}</b><span>{K("hammasi bepul")}</span></div>
+</div></section>
 
-  <section class="c s5" id="continue" hidden>
-    <div class="cont"><img src="" alt=""><div style="flex:1;min-width:0">
-      <div style="font-size:13px;font-weight:700;color:#66703F">{K("O'qishni davom ettiring")}</div>
-      <div class="ct sg" style="font-size:21px;font-weight:700;margin:4px 0 0"></div>
-      <div class="prog"><i style="width:0"></i></div><div class="cp muted" style="font-size:13px"></div>
-      <a class="btn btn-dark" href="#" style="margin-top:10px;min-height:40px;padding:9px 16px">{K("Davom ettirish")}</a>
-    </div></div>
-  </section>
-  <section class="c olivesoft s5" id="continue-alt">
-    <div class="kick" style="color:var(--olive-txt)">{K("Qaysi kitobdan boshlay?")}</div>
-    <h2 class="h2" style="margin:8px 0 6px">{K("3 ta savolga javob bering — sizga mos kitobni topamiz")}</h2>
-    <a class="btn btn-dark" href="{rel}tanlash/" style="margin-top:8px">{K("Boshlash")}</a>
-  </section>
-  {hk_html}
+<section class="sec"><div class="wrap spot">
+  <a class="rv" href="{book_url(newest, rel, lang)}">{bookimg(nb, rel, eager=True, w=360)}</a>
+  <div class="rv">
+    <span class="badge">{K("Yangi nashr")} · {uzdate(newest['added'])}</span>
+    <h2>{esc(nb['title'])}</h2>
+    <p class="desc">{esc(nb.get('description') or '')}{(' · ' + str(nb['pages']) + ' ' + K('bet')) if nb.get('pages') else ''} · {K("Muallif")}: {esc(nb.get('author') or 'Abu Yahyo')}</p>
+    {('<ul class="lessons">' + lessons + '</ul>') if lessons else ''}
+    <div class="acts"><a class="btn btn-dark" href="{book_url(newest, rel, lang)}">{ICON['read']}{K("Kitobni ochish")}</a><a class="btn btn-line" href="{rel}{'kirill/' if lang == 'kirill' else ''}turkum/qissalarning-gozali/">{K("Turkumning barcha kitoblari")}</a></div>
+  </div>
+</div></section>
 
-  <section class="c s12">
-    <div class="sec-head" style="margin-bottom:14px"><h2 class="h2">{K("Mavzular bo'yicha")}</h2><span class="muted" style="font-size:14px">{K("Savolingiz qaysi mavzuda bo'lsa, o'sha yerdan boshlang")}</span></div>
-    <div class="chips">{topics}</div>
-  </section>
+<section class="sec paper"><div class="wrap">
+  <div class="sec-t"><div><div class="kick">{K("Turkumlar")}</div><h2>{K("Davom etayotgan turkumlar")}</h2><p>{K("Har oy yangi jildlar qo'shilib boradi.")}</p></div><a class="more" href="{rel}turkumlar/">{K("Barcha turkumlar")} {ICON['arrow']}</a></div>
+  <div class="series">{ser_block("Qissalarning go'zali", 'o')}{ser_block('Asmaul husna', 'g')}</div>
+</div></section>
 
-  {series_card("Qissalarning go'zali", 'olivesoft', 'var(--olive-txt)', 'var(--olive)', 'qissalarning-gozali')}
-  {series_card('Asmaul husna', 'goldsoft', 'var(--gold-txt)', 'var(--gold-link)', 'asmaul-husna')}
+<section class="sec"><div class="wrap">
+  <div class="sec-t"><div><div class="kick">{K("Mavzular")}</div><h2>{K("Savolingiz qaysi mavzuda?")}</h2><p>{K("Mavzuni tanlang — unga oid kitoblarni ko'rsatamiz.")}</p></div><a class="more" href="{rel}bolimlar/">{K("Barcha bo'limlar")} {ICON['arrow']}</a></div>
+  <div class="topics">{topics}</div>
+</div></section>
 
-  <section class="c s12">
-    <div class="sec-head"><h2 class="h2" style="font-size:32px">{K("Barcha kitoblar")} <span style="color:#66703F">{n_books}</span></h2>
-      <div class="chips" data-filter>{tabs}</div></div>
-    <div class="grid">{cards}</div>
-  </section>
+{hk}
 
-  {'<section class="c s8"><div class="sec-head" style="margin-bottom:18px"><h2 class="h2">' + K("Yangiliklar") + '</h2><a href="' + rel + 'yangiliklar/" style="font-weight:600;font-size:14px">' + K("Hammasi") + ' →</a></div><div class="news">' + news + '</div></section>' if news else ''}
-  <section class="c dark {'s4' if news else 's12'}" style="display:flex;flex-direction:column;justify-content:space-between;gap:18px">
-    <div><div class="kick" style="color:#F0DB8C">{K("Kutubxonamiz ilovasi")}</div>
-    <h2 class="h2" style="margin:10px 0 8px">{K("Barcha kitoblar telefoningizda")}</h2>
-    <p style="margin:0">{K("Internetsiz ham o'qing. Hozircha Android uchun.")}</p></div>
-    <a class="btn btn-gold" href="{rel}ilova/" style="align-self:flex-start">{K("Ilovani yuklab olish")}</a>
-  </section>
+<section class="sec"><div class="wrap">
+  <div class="sec-t"><div><div class="kick">{K("Kutubxona")}</div><h2>{K("Barcha kitoblar")}</h2></div><div class="filters" data-filter>{tabs}</div></div>
+  <div class="grid">{cards}</div>
+</div></section>
 
-  <section class="c s12">
-    <h2 class="h2" style="margin-bottom:12px">{K("Ko'p beriladigan savollar")}</h2>
-    {faq_block(FAQ, K)}
-  </section>
-  {('<section class="c ink s12" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px"><div><h2 class="h2">' + K("Yangi kitoblardan xabardor bo'ling") + '</h2><p style="margin:6px 0 0">' + K("Har bir yangi nashr haqida birinchi bo'lib biling.") + '</p></div><div style="display:flex;flex-wrap:wrap;gap:10px">' + social_links() + '</div></section>') if social_links() else ''}
-</div>'''
-    ld = [ORG,
+<section class="sec paper" style="padding-top:70px"><div class="wrap">
+  <div class="duo">
+    <article class="panel dark rv" style="background:var(--olive)">
+      <div class="kick">{K("Kutubxonamiz ilovasi")}</div>
+      <h3>{K("Barcha kitoblar telefoningizda")}</h3>
+      <p>{K("Internetsiz o'qing, xatcho'p qo'ying. Yangi kitoblar ilovaga o'zi qo'shiladi. Hozircha Android uchun.")}</p>
+      <a class="btn btn-gold" href="{rel}ilova/">{ICON['phone']}{K("Ilovani yuklab olish")}</a>
+      <img class="bigicon" src="{rel}static/logo-512.png" alt="" loading="lazy">
+    </article>
+    <article class="panel gold rv">
+      <div class="kick">{K("Qaysi kitobdan boshlay?")}</div>
+      <h3>{K("3 ta savol — sizga mos kitob")}</h3>
+      <p>{K("Kim o'qiydi, qaysi mavzu qiziq va qancha vaqtingiz bor — shunga qarab kitob tavsiya qilamiz.")}</p>
+      <a class="btn btn-dark" href="{rel}tanlash/">{ICON['quiz']}{K("Boshlash")}</a>
+    </article>
+  </div>
+</div></section>
+
+{('<section class="sec"><div class="wrap"><div class="sec-t"><div><div class="kick">' + K("Yangiliklar") + '</div><h2>' + K("Nashriyot yangiliklari") + '</h2></div><a class="more" href="' + rel + 'yangiliklar/">' + K("Hammasi") + ' ' + ICON['arrow'] + '</a></div><div class="news">' + news + '</div></div></section>') if news else ''}
+
+<section class="sec paper"><div class="wrap">
+  <div class="sec-t"><div><div class="kick">{K("Savollar")}</div><h2>{K("Ko'p beriladigan savollar")}</h2></div></div>
+  {faq_block([(K(q), K(a)) for q, a in FAQ])}
+</div></section>'''
+    ld = [dict(ORG, **{'@context': 'https://schema.org'}),
           {'@context': 'https://schema.org', '@type': 'WebSite', 'name': 'Zaytun nashriyoti', 'url': SITE + '/', 'inLanguage': ['uz', 'uz-Cyrl'],
            'publisher': {'@id': SITE + '/#org'},
            'potentialAction': {'@type': 'SearchAction', 'target': SITE + '/qidiruv/?q={q}', 'query-input': 'required name=q'}},
           {'@context': 'https://schema.org', '@type': 'FAQPage', 'mainEntity': [
               {'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in FAQ]}]
-    ld[0] = dict(ORG, **{'@context': 'https://schema.org'})
     t = K("Zaytun nashriyoti — islomiy kitoblar onlayn kutubxonasi")
     d = K(f"Zaytun nashriyotining {n_books} ta islomiy kitobi bepul: Qissalarning go'zali (Yusuf surasi tafsiri), Asmaul husna, Kun hikmati va boshqalar. Lotin va kirill yozuvida o'qing yoki PDF yuklab oling.")
     path = '' if lang == 'lotin' else 'kirill/'
@@ -477,6 +512,7 @@ def book_page(p, lang):
         return
     other = p['K'] if lang == 'lotin' else p['L']
     K = (lambda s: kir(s)) if lang == 'kirill' else (lambda s: s)
+    pick = lambda q: q['L'] if lang == 'lotin' else (q['K'] or q['L'])
     path = book_url(p, '', lang)
     rel = '../' * path.strip('/').count('/') + '../'
     lat_path, cyr_path = book_url(p, '', 'lotin'), book_url(p, '', 'kirill')
@@ -485,35 +521,31 @@ def book_page(p, lang):
     open_data = esc(json.dumps({'href': '/' + path, 'title': b['title'], 'cover': '/covers/' + b['id'] + '.jpg', 'pages': b.get('pages')}, ensure_ascii=False))
     reader = f'{rel}oqish/?id={b["id"]}&s={p["slug"]}{"&k=1" if lang == "kirill" else ""}'
     ser = p.get('series')
-    tags = f'<span class="tag">{esc(K(cat))}</span>'
+    tags = f'<span class="badge dk">{esc(K(cat))}</span>'
     if ser:
-        tags += f'<span class="tag">{esc(K(f"Turkumning {ser[1]}-kitobi" if "Qissa" in ser[0] else f"Turkumning {ser[1]}-jildi"))}</span>'
+        tags += f'<span class="badge dk">{esc(K(f"Turkumning {ser[1]}-kitobi" if "Qissa" in ser[0] else f"Turkumning {ser[1]}-jildi"))}</span>'
     if p is PAIRS[0] or (TODAY - datetime.date.fromisoformat(p['added'][:10])).days < 21:
-        tags += f'<span class="tag g">{K("Yangi")}</span>'
+        tags += f'<span class="badge">{K("Yangi")}</span>'
     author = b.get('author') or 'Abu Yahyo'
     desc = b.get('description') or ''
     pages = b.get('pages')
-    stats = [('Hajmi', f'{pages} bet' if pages else '—'), ('Nashriyot', 'Zaytun'), ('Yozuv', 'Lotin' if lang == 'lotin' else 'Кирилл'), ('PDF', fmt_mb(b.get('size')))]
-    stats_html = ''.join(f'<section class="c s3 stat"><div class="l">{K(l)}</div><div class="v">{esc(v if l in ("Yozuv",) else K(v))}</div></section>' for l, v in stats)
-    # turkum
+    facts = [('Hajmi', f'{pages} bet' if pages else '—'), ('Yozuv', 'Lotin' if lang == 'lotin' else 'Кирилл'), ('Nashriyot', 'Zaytun'), ('PDF', fmt_mb(b.get('size')) or '—')]
+    facts_html = ''.join(f'<div><small>{K(l)}</small><b>{esc(v if l == "Yozuv" else K(v))}</b></div>' for l, v in facts)
     ser_html = ''
     if ser:
         items = SERIES[ser[0]]
-        cells = ''
-        for n, sp in items:
-            sb = sp['L'] if lang == 'lotin' else (sp['K'] or sp['L'])
-            cur = ' style="background:var(--gold-soft)"' if sp is p else ''
-            cells += f'<a class="bk" href="{book_url(sp, rel, lang)}"{cur}><img src="{cover_url(sb, rel)}" alt="{esc(sb["title"])}" loading="lazy"><div class="t">{n}-{K("kitob" if "Qissa" in ser[0] else "jild")}</div><div class="m">{esc(sb.get("description") or "")}</div></a>'
+        cells = ''.join(f'<a class="bk" href="{book_url(sp, rel, lang)}"{" aria-current=page" if sp is p else ""}>{bookimg(pick(sp), rel)}<div class="t">{n}-{K("kitob" if "Qissa" in ser[0] else "jild")}{" · " + K("shu kitob") if sp is p else ""}</div><div class="m">{esc(pick(sp).get("description") or "")}</div></a>' for n, sp in items)
         plan = SERIES_PLAN.get(ser[0])
-        ser_html = f'''<section class="c s12"><div class="sec-head"><h2 class="h2">{esc(K(ser[0]))} {K("turkumi")}</h2><span class="muted" style="font-size:14px">{K(f"{plan} tadan {len(items)} tasi chiqdi" if plan else f"{len(items)} ta kitob")}</span></div><div class="grid">{cells}</div></section>'''
-    # o'xshash kitoblar
-    sim = [q for q in PAIRS if q['cat'] == p['cat'] and q is not p and (not ser or q.get('series', (None,))[0] != ser[0])][:6]
-    if len(sim) < 3:
-        sim += [q for q in PAIRS if q is not p and q not in sim and q.get('series', (None,))[0] != (ser[0] if ser else '')][:6 - len(sim)]
-    sim_html = f'<section class="c s12"><h2 class="h2" style="margin-bottom:18px">{K("Sizga yoqishi mumkin")}</h2><div class="grid">{"".join(book_card(q, rel, lang) for q in sim)}</div></section>'
+        ser_html = f'''<section class="sec paper"><div class="wrap"><div class="sec-t"><div><div class="kick">{K("Turkum")}</div><h2>{esc(K(ser[0]))}</h2><p>{K(f"{plan} tadan {len(items)} tasi chiqdi." if plan else f"Turkumda {len(items)} ta kitob.")}</p></div>{progress(plan, len(items)) if plan else ''}</div><div class="grid">{cells}</div></div></section>'''
+    sim = [q for q in PAIRS if q['cat'] == p['cat'] and q is not p and (not ser or q.get('series', (None,))[0] != ser[0])][:5]
+    if len(sim) < 5:
+        sim += [q for q in PAIRS if q is not p and q not in sim and q.get('series', (None,))[0] != (ser[0] if ser else '')][:5 - len(sim)]
     exc = b.get('excerpt') or ''
     toc = b.get('toc') or []
-    about = K(f"«{p['L']['title']}» — {author} qalamiga mansub kitob. Zaytun nashriyoti tomonidan chop etilgan.") if lang == 'lotin' else f"«{b['title']}» — {author} қаламига мансуб китоб. Зайтун нашриёти томонидан чоп этилган."
+    if lang == 'lotin':
+        about = f"«{b['title']}» — {author} qalamiga mansub kitob. Zaytun nashriyoti tomonidan chop etilgan."
+    else:
+        about = f"«{b['title']}» — {author} қаламига мансуб китоб. Зайтун нашриёти томонидан чоп этилган."
     if desc:
         about += ' ' + desc + ('.' if not desc.endswith('.') else '')
     if pages:
@@ -525,37 +557,48 @@ def book_page(p, lang):
         (K("Ro'yxatdan o'tish kerakmi?"), K("Yo'q. Kitobni ro'yxatdan o'tmasdan o'qiysiz va yuklab olasiz.")),
     ]
     if ser:
-        faq.append((K('Turkumning boshqa kitoblari bormi?'), K(f"Ha, {ser[0]} turkumining {len(SERIES[ser[0]])} ta kitobi kutubxonada bor. Ular sahifaning pastrog'ida.")))
+        faq.append((K('Turkumning boshqa kitoblari bormi?'), K(f"Ha, {ser[0]} turkumining {len(SERIES[ser[0]])} ta kitobi kutubxonada bor.")))
+    cr = [(K("Bosh sahifa"), rel + ('kirill/' if lang == 'kirill' else '')), (K(cat), f'{rel}bolim/{CAT_SLUG[p["cat"]]}/')]
+    if ser:
+        cr.append((K(ser[0]), f'{rel}turkum/{slugify(ser[0])}/'))
+    cr.append((b['title'], None))
+    seg = ''
+    if other:
+        seg = f'<div class="seg2" role="group" aria-label="Yozuv"><a href="{rel}{lat_path}"{" aria-current=true" if lang == "lotin" else ""}>Lotin yozuvi</a><a href="{rel}{cyr_path}"{" aria-current=true" if lang == "kirill" else ""}>Кирилл ёзуви</a></div>'
+    right = ''
+    if exc:
+        right = f'<aside class="box excerpt"><div class="kick" style="color:#7A5E12">{K("Kitobdan parcha")}</div><p class="q">{esc(exc)}</p><a class="more" href="{reader}" data-open="{open_data}" style="margin-top:18px;color:#6B5210">{K("Davomini o‘qish")} {ICON["arrow"]}</a></aside>'
     body = f'''
-<nav class="crumbs" aria-label="Yo'l"><a href="{rel}{'kirill/' if lang == 'kirill' else ''}">{K("Bosh sahifa")}</a> / <a href="{rel}bolim/{CAT_SLUG[p['cat']]}/">{esc(K(cat))}</a>{(' / <a href="' + rel + 'turkum/' + slugify(ser[0]) + '/">' + esc(K(ser[0])) + '</a>') if ser else ''} / <span style="color:var(--ink);font-weight:600">{esc(b['title'])}</span></nav>
-<div class="bento">
-  <section class="c dark s12 bhero">
-    <img class="cov" src="{cover_url(b, rel)}" alt="{esc(b['title'])} muqovasi" width="270" height="383">
-    <div style="flex:1 1 460px;min-width:0">
+<section class="bhero"><div class="bg" style="background-image:url({cover_url(b, rel)})"></div>
+  <div class="wrap">
+    <div>{bookimg(b, rel, eager=True, w=310)}</div>
+    <div>
+      {crumbs_html(cr)}
       <div class="tags">{tags}</div>
       <h1>{esc(b['title'])}</h1>
-      <p style="font-size:18px;margin:0 0 22px">{esc(desc)}{' · ' if desc else ''}{K('Muallif')}: <span style="color:#F0DB8C;font-weight:600">{esc(author)}</span></p>
-      {('<div class="seg2" role="group" aria-label="Yozuv"><a href="' + rel + lat_path + '"' + (' aria-current="true"' if lang == 'lotin' else '') + '>Lotin yozuvi</a><a href="' + rel + cyr_path + '"' + (' aria-current="true"' if lang == 'kirill' else '') + '>Кирилл ёзуви</a></div>') if other else ''}
+      <p class="sub">{esc(desc)}{' · ' if desc else ''}{K('Muallif')}: <b>{esc(author)}</b></p>
+      {seg}
       <div class="acts">
         <a class="btn btn-gold" href="{reader}" data-open="{open_data}">{ICON['read']}{K("Onlayn o'qish")}</a>
-        <a class="btn btn-line" href="{pdf_url(b, rel, True, fname)}" data-open="{open_data}" download="{esc(fname)}">{ICON['dl']}{K('PDF yuklab olish')} · {fmt_mb(b.get('size'))}</a>
+        <a class="btn btn-ghost" href="{pdf_url(b, rel, True, fname)}" data-open="{open_data}" download="{esc(fname)}">{ICON['dl']}{K('PDF yuklab olish')}</a>
         <button class="icon-btn" type="button" data-save="{b['id']}" aria-label="{K('Saqlash')}" aria-pressed="false">{ICON['save']}</button>
         <button class="icon-btn" type="button" data-share="{SITE}/{path}" data-done="{K('Havola nusxalandi')}" aria-label="{K('Ulashish')}">{ICON['share']}</button>
       </div>
     </div>
-  </section>
-  {stats_html}
-  <section class="c {'s7' if toc else 's12'}">
-    <h2 class="h2" style="margin-bottom:6px">{K("Kitob haqida")}</h2>
-    <p class="muted" style="margin:0 0 {14 if toc else 0}px;font-size:16px">{esc(about)}</p>
-    {('<h3 class="sg" style="font-size:19px;margin:18px 0 6px">' + K("Mundarija") + '</h3>' + toc_html(toc, K)) if toc else ''}
-  </section>
-  {('<section class="c goldsoft s5" style="align-self:start"><div class="kick" style="color:var(--gold-txt);margin-bottom:12px">' + K("Kitobdan parcha") + '</div><p class="excerpt">' + esc(exc) + '</p><a href="' + reader + '" data-open="' + open_data + '" style="display:inline-block;margin-top:16px;font-weight:700;color:var(--gold-link)">' + K("Davomini o‘qish") + ' →</a></section>') if exc and toc else ''}
-  {('<section class="c goldsoft s12"><div class="kick" style="color:var(--gold-txt);margin-bottom:12px">' + K("Kitobdan parcha") + '</div><p class="excerpt">' + esc(exc) + '</p></section>') if exc and not toc else ''}
-  {ser_html}
-  <section class="c s12"><h2 class="h2" style="margin-bottom:8px">{K("Savol-javob")}</h2><div class="faq">{''.join(f'<details><summary>{esc(q)}</summary><p>{esc(a)}</p></details>' for q, a in faq)}</div></section>
-  {sim_html}
-</div>'''
+  </div>
+</section>
+<div class="wrap"><div class="facts">{facts_html}</div></div>
+<section class="sec" style="padding-top:56px"><div class="wrap bcols">
+  <div class="box">
+    <h2>{K("Kitob haqida")}</h2>
+    <p class="about">{esc(about)}</p>
+    {('<h3>' + K("Mundarija") + '</h3>' + toc_html(toc, K)) if toc else ''}
+  </div>
+  {right}
+</div></section>
+{ser_html}
+<section class="sec"><div class="wrap"><div class="sec-t"><div><div class="kick">{K("Savollar")}</div><h2>{K("Savol-javob")}</h2></div></div>{faq_block(faq)}</div></section>
+<section class="sec paper"><div class="wrap"><div class="sec-t"><div><div class="kick">{K("Tavsiya")}</div><h2>{K("Sizga yoqishi mumkin")}</h2></div></div><div class="grid">{"".join(book_card(q, rel, lang) for q in sim)}</div></div></section>'''
     ld_book = {
         '@context': 'https://schema.org', '@type': 'Book', '@id': SITE + '/' + lat_path + '#book', 'name': p['L']['title'],
         'author': AUTHOR if author == 'Abu Yahyo' else {'@type': 'Person', 'name': p['L'].get('author')},
@@ -581,9 +624,8 @@ def book_page(p, lang):
         {'@type': 'ListItem', 'position': i + 1, 'name': n, 'item': u} for i, (n, u) in enumerate(crumbs)]}
     ld_faq = {'@context': 'https://schema.org', '@type': 'FAQPage', 'mainEntity': [
         {'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in faq]}
-    title = f"{b['title']} — {author}" + (' | PDF' if lang == 'lotin' else ' | PDF')
-    d = (desc + '. ' if desc else '') + about
-    d = d[:300]
+    title = f"{b['title']} — {author} | PDF"
+    d = ((desc + '. ' if desc else '') + about)[:300]
     write(path, page(path, title, d, body, lang=lang, active='kitoblar', alt=(lat_path, cyr_path) if other else None,
                      jsonld=[ld_book, ld_bc, ld_faq], image=SITE + '/covers/' + b['id'] + '.jpg'))
     reg(path, p['added'][:10], '0.9')
@@ -592,20 +634,17 @@ for p in PAIRS:
     book_page(p, 'lotin')
     book_page(p, 'kirill')
 
-# ===================== KITOBLAR RO'YXATI =====================
-def list_page(path, title, h1, intro, pairs, *, lang='lotin', active='kitoblar', filt=True, extra='', ld=None, alt=None):
+# ===================== RO'YXATLAR =====================
+def list_page(path, title, h1, intro, pairs, *, lang='lotin', active='kitoblar', filt=True, ld=None, alt=None, kick='Kutubxona'):
     rel = '../' * (path.strip('/').count('/') + 1)
     K = (lambda s: kir(s)) if lang == 'kirill' else (lambda s: s)
     tabs = ''
     if filt:
-        tabs = f'<div class="chips" data-filter><a class="chip" href="#" data-cat="*" aria-current="true">{K("Hammasi")}</a>' + ''.join(
+        tabs = f'<div class="filters" data-filter style="margin-bottom:34px"><a class="chip" href="#" data-cat="*" aria-current="true">{K("Hammasi")} <b>{len(pairs)}</b></a>' + ''.join(
             f'<a class="chip" href="{rel}bolim/{CAT_SLUG[c]}/" data-cat="{CAT_SLUG[c]}">{esc(K(cat_label(c)))}</a>' for c in CATS) + '</div>'
     cards = ''.join(book_card(p, rel, lang) for p in pairs)
-    body = f'''<div class="bento">
-  <section class="c dark s12" style="padding:40px"><h1 class="h-big" style="margin:0 0 10px;font-size:clamp(32px,4vw,52px)">{esc(h1)}</h1><p class="lead">{esc(intro)}</p></section>
-  {extra}
-  <section class="c s12">{('<div class="sec-head">' + tabs + '</div>') if tabs else ''}<div class="grid">{cards}</div></section>
-</div>'''
+    cr = crumbs_html([(K('Bosh sahifa'), rel + ('kirill/' if lang == 'kirill' else '')), (h1, None)])
+    body = phead(K(kick), h1, intro, cr) + f'<section class="sec"><div class="wrap">{tabs}<div class="grid">{cards}</div></div></section>'
     ldl = [{'@context': 'https://schema.org', '@type': 'CollectionPage', 'name': h1, 'url': SITE + '/' + path, 'description': intro,
             'mainEntity': {'@type': 'ItemList', 'itemListElement': [
                 {'@type': 'ListItem', 'position': i + 1, 'url': SITE + '/' + book_url(p, '', lang), 'name': (p['L'] if lang == 'lotin' else (p['K'] or p['L']))['title']}
@@ -618,21 +657,19 @@ list_page('kitoblar/', 'Barcha kitoblar', 'Barcha kitoblar',
 list_page('kirill/kitoblar/', kir('Barcha kitoblar'), kir('Barcha kitoblar'),
           kir(f"Zaytun nashriyotining {len(PAIRS)} ta kitobi. Har biri lotin va kirill yozuvida, bepul."), PAIRS, lang='kirill', alt=('kitoblar/', 'kirill/kitoblar/'))
 
-# bo'limlar
 bl = ''
 for c in CATS:
     ps = [p for p in PAIRS if p['cat'] == c]
     lab = cat_label(c)
-    list_page(f'bolim/{CAT_SLUG[c]}/', f'{lab} — kitoblar', lab, f"{lab} bo'limidagi {len(ps)} ta kitob. Bepul o'qing va PDF yuklab oling.", ps, active='mavzu', filt=False)
+    list_page(f'bolim/{CAT_SLUG[c]}/', f'{lab} — kitoblar', lab, f"{lab} bo'limidagi {len(ps)} ta kitob. Bepul o'qing va PDF yuklab oling.", ps, active='mavzu', filt=False, kick="Bo'lim")
     bl += f'<a class="chip" href="../bolim/{CAT_SLUG[c]}/">{esc(lab)} <b>{len(ps)}</b></a>'
-topics_html = ''.join(f'<a class="chip" href="../{t[1]}">{esc(t[0])}</a>' for t in TOPICS)
-write('bolimlar/', page('bolimlar/', "Bo'limlar va mavzular", "Zaytun nashriyoti kitoblari bo'limlar va mavzular bo'yicha.", f'''<div class="bento">
-<section class="c dark s12" style="padding:40px"><h1 class="h-big" style="margin:0 0 10px;font-size:clamp(32px,4vw,52px)">Bo'limlar va mavzular</h1><p class="lead">Kitoblarni mavzu bo'yicha toping.</p></section>
-<section class="c s12"><h2 class="h2" style="margin-bottom:14px">Bo'limlar</h2><div class="chips">{bl}</div></section>
-<section class="c s12"><h2 class="h2" style="margin-bottom:14px">Mavzular</h2><div class="chips">{topics_html}</div></section></div>''', active='mavzu'))
+topics_html = ''.join(f'<a class="topic" href="../{t[1]}"><i>{svg(TOPIC_ICON[t[2]], 22, 1.8)}</i><span><b>{esc(t[0])}</b></span></a>' for t in TOPICS)
+write('bolimlar/', page('bolimlar/', "Bo'limlar va mavzular", "Zaytun nashriyoti kitoblari bo'limlar va mavzular bo'yicha.",
+      phead('Kutubxona', "Bo'limlar va mavzular", "Kitoblarni mavzu bo'yicha toping.", crumbs_html([('Bosh sahifa', '../'), ("Bo'limlar", None)])) +
+      f'<section class="sec"><div class="wrap"><div class="sec-t"><h2>Mavzular</h2></div><div class="topics">{topics_html}</div></div></section>'
+      f'<section class="sec paper"><div class="wrap"><div class="sec-t"><h2>Bo\'limlar</h2></div><div class="filters">{bl}</div></div></section>', active='mavzu'))
 reg('bolimlar/', prio='0.7')
 
-# turkumlar
 tl = ''
 for name, items in SERIES.items():
     ps = [p for _, p in items]
@@ -640,12 +677,13 @@ for name, items in SERIES.items():
     intro = (SERIES_DESC.get(name, '') + '. ' if SERIES_DESC.get(name) else '') + (f"Rejadagi {plan} kitobdan {len(ps)} tasi chiqdi." if plan else f"Turkumda {len(ps)} ta kitob.")
     ld = [{'@context': 'https://schema.org', '@type': 'BookSeries', 'name': name, 'url': SITE + f'/turkum/{slugify(name)}/', 'author': AUTHOR,
            'publisher': {'@type': 'Organization', 'name': 'Zaytun nashriyoti'}, 'hasPart': [{'@type': 'Book', 'name': p['L']['title'], 'url': SITE + '/' + book_url(p, '')} for p in ps]}]
-    list_page(f'turkum/{slugify(name)}/', f'{name} — barcha kitoblari', name, intro, ps, active='turkum', filt=False, ld=ld, alt=(f'turkum/{slugify(name)}/', f'kirill/turkum/{slugify(name)}/'))
-    list_page(f'kirill/turkum/{slugify(name)}/', kir(f'{name} — barcha kitoblari'), (ps[0]['K'] or ps[0]['L'])['title'].split(' (')[0], kir(intro), ps, lang='kirill', active='turkum', filt=False, alt=(f'turkum/{slugify(name)}/', f'kirill/turkum/{slugify(name)}/'))
-    first = ps[0]['L']
-    tl += f'<a class="c s4" href="../turkum/{slugify(name)}/" style="display:flex;gap:16px;align-items:center;color:var(--ink)"><img src="../covers/{first["id"]}.jpg" alt="" style="width:70px;border-radius:6px" loading="lazy"><span><b class="sg" style="font-size:19px;display:block">{esc(name)}</b><span class="muted" style="font-size:14px">{len(ps)} ta kitob{f" · {plan} tadan" if plan else ""}</span></span></a>'
-write('turkumlar/', page('turkumlar/', 'Kitob turkumlari', "Zaytun nashriyotining kitob turkumlari: Qissalarning go'zali, Asmaul husna va boshqalar.", f'''<div class="bento">
-<section class="c dark s12" style="padding:40px"><h1 class="h-big" style="margin:0 0 10px;font-size:clamp(32px,4vw,52px)">Kitob turkumlari</h1><p class="lead">Ko'p jildli kitoblar bir joyda.</p></section>{tl}</div>''', active='turkum'))
+    list_page(f'turkum/{slugify(name)}/', f'{name} — barcha kitoblari', name, intro, ps, active='turkum', filt=False, ld=ld, alt=(f'turkum/{slugify(name)}/', f'kirill/turkum/{slugify(name)}/'), kick='Turkum')
+    list_page(f'kirill/turkum/{slugify(name)}/', kir(f'{name} — barcha kitoblari'), (ps[0]['K'] or ps[0]['L'])['title'].split(' (')[0], kir(intro), ps, lang='kirill', active='turkum', filt=False, alt=(f'turkum/{slugify(name)}/', f'kirill/turkum/{slugify(name)}/'), kick='Turkum')
+    shelf = ''.join(f'<a href="../{book_url(sp, "")}"><i>{n}</i>{bookimg(sp["L"], "../", w=92)}</a>' for n, sp in items)
+    tl += f'''<article class="ser {'g' if 'Asma' in name else 'o'}"><div class="kick">Turkum · {len(ps)} ta kitob</div><h3><a href="../turkum/{slugify(name)}/" style="color:inherit">{esc(name)}</a></h3><p>{esc(SERIES_DESC.get(name, ''))}</p><div class="meta">{progress(plan, len(ps)) if plan else '<span></span>'}<a class="more" href="../turkum/{slugify(name)}/">Ochish {ICON['arrow']}</a></div><div class="shelf">{shelf}</div><div class="ledge"></div></article>'''
+write('turkumlar/', page('turkumlar/', 'Kitob turkumlari', "Zaytun nashriyotining kitob turkumlari: Qissalarning go'zali, Asmaul husna va boshqalar.",
+      phead('Kutubxona', 'Kitob turkumlari', "Ko'p jildli kitoblar bir joyda.", crumbs_html([('Bosh sahifa', '../'), ('Turkumlar', None)])) +
+      f'<section class="sec"><div class="wrap"><div class="series">{tl}</div></div></section>', active='turkum'))
 reg('turkumlar/', prio='0.7')
 
 # ===================== HIKMATLAR =====================
@@ -654,26 +692,21 @@ def pager(cur):
     return '<nav class="pager" aria-label="Sahifalar">' + ''.join(f'<a href="../{i}/"{" aria-current=page" if i == cur else ""}>{i}</a>' for i in range(1, n_pg + 1)) + '</nav>'
 for pg in range(1, n_pg + 1):
     chunk = HIK[(pg - 1) * hk_pages: pg * hk_pages]
-    items = ''.join(f'<article class="hk" id="h{h["n"]}"><div class="n">{h["n"]}-hikmat</div><blockquote>“{esc(h["q"])}”</blockquote><div class="w">{esc(h["who"])}{(" · " + esc(h["src"])) if h["src"] else ""}</div></article>' for h in chunk)
+    items = ''.join(f'<article class="hk" id="h{h["n"]}"><div class="n">{h["n"]}-HIKMAT</div><blockquote>“{esc(h["q"])}”</blockquote><div class="w">{esc(h["who"])}{(" · " + esc(h["src"])) if h["src"] else ""}</div></article>' for h in chunk)
     lo, hi = chunk[0]['n'], chunk[-1]['n']
-    bid = chunk[0]['book']
-    bp = next((p for p in PAIRS if p['L']['id'] == bid), None)
-    body = f'''<div class="bento">
-<section class="c dark s12" style="padding:40px"><h1 class="h-big" style="margin:0 0 10px;font-size:clamp(30px,4vw,48px)">Hikmatlar: {lo}–{hi}</h1>
-<p class="lead">Salaf ulamolarining hikmatli so'zlari. «{esc(chunk[0]['bt'])}» kitobidan.{(' <a href="../../' + book_url(bp, '') + '" style="color:#F0DB8C">Kitobni o‘qish →</a>') if bp else ''}</p></section>
-<section class="s12" style="grid-column:span 12">{pager(pg)}</section>
-<section class="s12 hlist" style="grid-column:span 12">{items}</section>
-<section class="s12" style="grid-column:span 12">{pager(pg)}</section></div>'''
-    ld = [{'@context': 'https://schema.org', '@type': 'CollectionPage', 'name': f'Hikmatlar {lo}–{hi}', 'isPartOf': SITE + '/hikmatlar/',
-           'about': 'Salaf ulamolarining hikmatli so‘zlari'}]
+    bp = next((p for p in PAIRS if p['L']['id'] == chunk[0]['book']), None)
+    extra = f'<div class="acts" style="margin-top:22px"><a class="btn btn-ghost" href="../../{book_url(bp, "")}">{ICON["read"]}«{esc(chunk[0]["bt"])}» kitobini o‘qish</a></div>' if bp else ''
+    body = phead('Hikmatlar', f'Hikmatlar: {lo}–{hi}', f"Sahobalar va salaf ulamolarining hikmatli so'zlari. «{chunk[0]['bt']}» kitobidan.", crumbs_html([('Bosh sahifa', '../../'), ('Hikmatlar', '../'), (f'{lo}–{hi}', None)]), extra) + \
+        f'<section class="sec" style="padding-top:40px"><div class="wrap">{pager(pg)}<div class="hlist">{items}</div>{pager(pg)}</div></section>'
+    ld = [{'@context': 'https://schema.org', '@type': 'CollectionPage', 'name': f'Hikmatlar {lo}–{hi}', 'isPartOf': SITE + '/hikmatlar/', 'about': 'Salaf ulamolarining hikmatli so‘zlari'}]
     write(f'hikmatlar/{pg}/', page(f'hikmatlar/{pg}/', f'Hikmatlar {lo}–{hi} — salaflar so‘zlari', f"Salaf ulamolarining hikmatli so'zlari, {lo}–{hi}-hikmatlar. Kun hikmati kitobidan.", body, active='hikmat', jsonld=ld))
     reg(f'hikmatlar/{pg}/', prio='0.6')
 h = hikmat_today()
 idx = ''.join(f'<a class="chip" href="{i}/">{(i - 1) * hk_pages + 1}–{min(i * hk_pages, len(HIK))}</a>' for i in range(1, n_pg + 1))
-write('hikmatlar/', page('hikmatlar/', 'Hikmatlar — salaf ulamolarining so‘zlari', f"{len(HIK)} ta hikmat: sahobalar va salaf ulamolarining so'zlari. Kun hikmati 1 va 2 kitoblaridan.", f'''<div class="bento">
-<section class="c dark s12" style="padding:40px"><h1 class="h-big" style="margin:0 0 10px;font-size:clamp(32px,4vw,52px)">Hikmatlar</h1><p class="lead">{len(HIK)} ta hikmat: sahobalar va salaf ulamolarining so'zlari. «Kun hikmati» kitoblaridan.</p></section>
-<section class="c goldsoft s12" id="hikmat" data-src="../hikmat.json"><div class="kick" style="color:var(--gold-txt)">Bugungi hikmat</div><blockquote class="quote" style="margin:10px 0">“{esc(h['q'])}”</blockquote><div style="font-size:14px;color:#5E4E1E"><span class="hw">{esc(h['who'])}</span> · <a class="hb" href="{h['href'][1:].replace('hikmatlar/', '')}" style="color:var(--gold-link);font-weight:600">{esc(h['bt'])}, {h['n']}-hikmat</a></div></section>
-<section class="c s12"><h2 class="h2" style="margin-bottom:14px">Barcha hikmatlar</h2><div class="chips">{idx}</div></section></div>''', active='hikmat'))
+write('hikmatlar/', page('hikmatlar/', 'Hikmatlar — salaf ulamolarining so‘zlari', f"{len(HIK)} ta hikmat: sahobalar va salaf ulamolarining so'zlari. Kun hikmati 1 va 2 kitoblaridan.",
+      phead('Hikmatlar', 'Hikmatlar', f"{len(HIK)} ta hikmat: sahobalar va salaf ulamolarining so'zlari. «Kun hikmati» kitoblaridan.", crumbs_html([('Bosh sahifa', '../'), ('Hikmatlar', None)])) +
+      f'''<section class="sec"><div class="wrap"><article class="box excerpt" id="hikmat" data-src="../hikmat.json" style="position:static;text-align:center;padding:48px"><div class="kick" style="color:#7A5E12">Bugungi hikmat</div><blockquote class="q" style="margin:10px auto;max-width:760px;font-size:24px">“{esc(h['q'])}”</blockquote><div style="font-size:15px;color:#5E4E1E"><span class="hw">{esc(h['who'])}</span> · <a class="hb" href="{h['href'][1:].replace('hikmatlar/', '')}" style="color:#6B5210;font-weight:600">{esc(h['bt'])}, {h['n']}-hikmat</a></div></article>
+<div class="sec-t" style="margin-top:56px"><h2>Barcha hikmatlar</h2></div><div class="filters">{idx}</div></div></section>''', active='hikmat'))
 reg('hikmatlar/', prio='0.7')
 
 # ===================== YANGILIKLAR =====================
@@ -688,43 +721,46 @@ for n in NEWS_ITEMS:
         elif bl_['type'] == 'p':
             blocks += f'<p>{esc(bl_["text"])}</p>'
     path = f'yangiliklar/{n["id"]}/'
-    body = f'<nav class="crumbs"><a href="../../">Bosh sahifa</a> / <a href="../">Yangiliklar</a></nav><div class="bento"><article class="c s12 prose" style="max-width:none"><div class="muted" style="font-size:14px">{uzdate(n["date"])}</div><h1 class="h2" style="font-size:clamp(28px,3.5vw,42px);margin:6px 0 10px">{esc(n["title"])}</h1><div style="max-width:760px">{blocks}</div></article></div>'
+    body = phead(uzdate(n['date']), n['title'], n.get('excerpt', '')[:220], crumbs_html([('Bosh sahifa', '../../'), ('Yangiliklar', '../'), (n['title'][:40] + ('…' if len(n['title']) > 40 else ''), None)])) + \
+        f'<section class="sec"><div class="wrap"><article class="prose">{blocks}</article></div></section>'
     ld = [{'@context': 'https://schema.org', '@type': 'NewsArticle', 'headline': n['title'], 'datePublished': n['date'], 'dateModified': n.get('modified', n['date']),
            'image': [SITE + '/' + n['cover']], 'publisher': {'@type': 'Organization', 'name': 'Zaytun nashriyoti', 'logo': {'@type': 'ImageObject', 'url': SITE + '/static/logo-512.png'}}}]
     write(path, page(path, n['title'], n.get('excerpt', '')[:200], body, active='yangilik', jsonld=ld, image=SITE + '/' + n['cover']))
     reg(path, n['date'][:10], '0.5')
-    cards += f'<a href="{n["id"]}/"><img src="../{esc(n["cover"])}" alt="" loading="lazy"><div class="d">{uzdate(n["date"])}</div><div class="t">{esc(n["title"])}</div></a>'
-write('yangiliklar/', page('yangiliklar/', 'Yangiliklar', 'Zaytun nashriyotining yangi kitoblari va yangiliklari.', f'<div class="bento"><section class="c dark s12" style="padding:40px"><h1 class="h-big" style="margin:0 0 10px;font-size:clamp(32px,4vw,52px)">Yangiliklar</h1><p class="lead">Yangi kitoblar va nashriyot yangiliklari.</p></section><section class="c s12"><div class="news">{cards}</div></section></div>', active='yangilik'))
+    cards += f'<a href="{n["id"]}/"><img src="../{esc(n["cover"])}" alt="" loading="lazy"><div class="tx"><div class="d">{uzdate(n["date"])}</div><div class="t">{esc(n["title"])}</div></div></a>'
+write('yangiliklar/', page('yangiliklar/', 'Yangiliklar', 'Zaytun nashriyotining yangi kitoblari va yangiliklari.',
+      phead('Nashriyot', 'Yangiliklar', 'Yangi kitoblar va nashriyot yangiliklari.', crumbs_html([('Bosh sahifa', '../'), ('Yangiliklar', None)])) +
+      f'<section class="sec"><div class="wrap"><div class="news">{cards}</div></div></section>', active='yangilik'))
 reg('yangiliklar/', prio='0.6')
 
 # ===================== ILOVA =====================
 app = D.get('app', {})
 apk = 'https://github.com/kutubxonamiz/kutubxonamiz-kitoblar/releases/latest/download/Kutubxonamiz.apk' if PREVIEW else '../yuklab/ilova'
-write('ilova/', page('ilova/', 'Kutubxonamiz ilovasi — Android', "Kutubxonamiz: Zaytun nashriyotining barcha kitoblari bitta ilovada. Internetsiz o'qish, lotin va kirill yozuvi. Android uchun bepul.", f'''<div class="bento">
-<section class="c dark s8" style="padding:44px"><span class="pill">Android · bepul</span><h1 class="h-big">Kutubxonamiz ilovasi</h1><p class="lead">Barcha kitoblar bitta ilovada. Internetsiz o'qing, xatcho'p qo'ying, yangi kitoblar ilovaga o'zi qo'shiladi.</p>
-<div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:26px"><a class="btn btn-gold" href="{apk}" download>{ICON['dl']}Ilovani yuklab olish</a></div>
-<p style="margin:14px 0 0;font-size:14px">Versiya {esc(app.get('versionName', ''))}</p></section>
-<section class="c goldsoft s4"><h2 class="h2" style="margin-bottom:10px">Qanday o'rnatiladi</h2><ol style="margin:0;padding-left:20px;line-height:1.7"><li>«Ilovani yuklab olish» tugmasini bosing.</li><li>Yuklangan faylni oching.</li><li>Telefon ruxsat so'rasa, «Ruxsat berish»ni tanlang.</li><li>O'rnatish tugagach, ilovani oching.</li></ol><p class="muted" style="font-size:14px;margin:12px 0 0">Ilova Google Play'da bo'lmagani uchun telefon ogohlantirishi mumkin. Ilova xavfsiz, so'rovlarni tasdiqlab o'rnatavering.</p></section>
-</div>''', active='ilova', jsonld=[{'@context': 'https://schema.org', '@type': 'MobileApplication', 'name': 'Kutubxonamiz', 'operatingSystem': 'Android',
-                                     'applicationCategory': 'BookApplication', 'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'USD'}, 'publisher': {'@id': SITE + '/#org'}}]))
+write('ilova/', page('ilova/', 'Kutubxonamiz ilovasi — Android', "Kutubxonamiz: Zaytun nashriyotining barcha kitoblari bitta ilovada. Internetsiz o'qish, lotin va kirill yozuvi. Android uchun bepul.",
+      phead('Android · bepul', 'Kutubxonamiz ilovasi', "Barcha kitoblar bitta ilovada. Internetsiz o'qing, xatcho'p qo'ying, yangi kitoblar ilovaga o'zi qo'shiladi.", crumbs_html([('Bosh sahifa', '../'), ('Ilova', None)]),
+            f'<div class="acts" style="margin-top:26px"><a class="btn btn-gold" href="{apk}" download>{ICON["dl"]}Ilovani yuklab olish</a><span class="badge dk">Versiya {esc(app.get("versionName", ""))}</span></div>') +
+      '''<section class="sec"><div class="wrap duo"><article class="box"><h2>Qanday o'rnatiladi</h2><ol style="margin:0;padding-left:22px;line-height:1.9;font-size:16.5px"><li>«Ilovani yuklab olish» tugmasini bosing.</li><li>Yuklangan faylni oching.</li><li>Telefon ruxsat so'rasa, «Ruxsat berish»ni tanlang.</li><li>O'rnatish tugagach, ilovani oching.</li></ol></article>
+<article class="box excerpt" style="position:static"><h2>Xavotir olmang</h2><p class="about">Ilova Google Play'da bo'lmagani uchun telefon ogohlantirish ko'rsatishi mumkin. Ilova xavfsiz: o'rnatish jarayonidagi so'rovlarni tasdiqlab, bemalol o'rnatavering.</p></article></div></section>''',
+      active='ilova', jsonld=[{'@context': 'https://schema.org', '@type': 'MobileApplication', 'name': 'Kutubxonamiz', 'operatingSystem': 'Android',
+                               'applicationCategory': 'BookApplication', 'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'USD'}, 'publisher': {'@id': SITE + '/#org'}}]))
 reg('ilova/', prio='0.7')
 
 # ===================== BIZ HAQIMIZDA =====================
-write('biz-haqimizda/', page('biz-haqimizda/', 'Biz haqimizda', "Zaytun nashriyoti — islomiy kitoblarni bepul tarqatadigan nashriyot.", f'''<div class="bento">
-<section class="c dark s12" style="padding:44px"><h1 class="h-big" style="margin:0 0 10px">Zaytun nashriyoti</h1><p class="lead">Islomiy kitoblarni o'zbek tilida, lotin va kirill yozuvida chop etamiz va bepul tarqatamiz.</p></section>
-<section class="c s7 prose"><h2 class="h2">Biz kimmiz</h2><p>Zaytun nashriyoti kitoblarining aksariyati Abu Yahyo qalamiga mansub: «Qissalarning go'zali» (Yusuf surasi tafsiri), «Asmaul husna», «Kun hikmati», «Iblisning nayranglari» va boshqalar. Hozirgacha {len(PAIRS)} ta kitob chop etildi.</p><p>Kitoblarimiz sotilmaydi. Barchasi shu saytda, Kutubxonamiz ilovasida va Telegram kanalimizda bepul.</p></section>
-<section class="c goldsoft s5"><h2 class="h2" style="margin-bottom:12px">Biz bilan bog'lanish</h2><div style="display:flex;flex-wrap:wrap;gap:10px">{social_links('btn btn-soft') or '<p class="muted" style="margin:0">Ijtimoiy tarmoq havolalari tez orada qo‘shiladi.</p>'}</div></section>
-<section class="c s12"><h2 class="h2" style="margin-bottom:12px">Ko'p beriladigan savollar</h2>{faq_block(FAQ)}</section>
-</div>''', jsonld=[dict(ORG, **{'@context': 'https://schema.org'})]))
+write('biz-haqimizda/', page('biz-haqimizda/', 'Biz haqimizda', "Zaytun nashriyoti — islomiy kitoblarni bepul tarqatadigan nashriyot.",
+      phead('Nashriyot', 'Zaytun nashriyoti', "Islomiy kitoblarni o'zbek tilida, lotin va kirill yozuvida chop etamiz va bepul tarqatamiz.", crumbs_html([('Bosh sahifa', '../'), ('Biz haqimizda', None)])) +
+      f'''<section class="sec"><div class="wrap bcols"><article class="box prose" style="max-width:none"><h2>Biz kimmiz</h2><p>Zaytun nashriyoti kitoblarining aksariyati Abu Yahyo qalamiga mansub: «Qissalarning go'zali» (Yusuf surasi tafsiri), «Asmaul husna», «Kun hikmati», «Iblisning nayranglari» va boshqalar. Hozirgacha {len(PAIRS)} ta kitob chop etildi.</p><p>Kitoblarimiz sotilmaydi. Barchasi shu saytda, Kutubxonamiz ilovasida va Telegram kanalimizda bepul.</p></article>
+<aside class="box excerpt" style="position:static"><h2>Biz bilan bog'lanish</h2><div class="acts" style="margin-top:12px">{social_links('btn btn-dark') or '<p class="about">Ijtimoiy tarmoq havolalari tez orada qo‘shiladi.</p>'}</div></aside></div></section>
+<section class="sec paper"><div class="wrap"><div class="sec-t"><h2>Ko'p beriladigan savollar</h2></div>{faq_block(FAQ)}</div></section>''', jsonld=[dict(ORG, **{'@context': 'https://schema.org'})]))
 reg('biz-haqimizda/', prio='0.5')
 
 # ===================== QIDIRUV, SAQLANGAN, TANLASH =====================
-write('qidiruv/', page('qidiruv/', 'Qidiruv', 'Zaytun nashriyoti kitoblari bo‘yicha qidiruv.', f'''<div class="bento"><section class="c dark s12" style="padding:40px">
-<h1 class="h2" style="font-size:36px;margin-bottom:14px">Kitob yoki mavzu qidiring</h1>
-<form id="sform" class="search" role="search" data-src="../search.json" data-found="Topildi" data-none="Hech narsa topilmadi. Boshqa so‘z bilan urinib ko‘ring."><label for="qs" class="vh">Qidirish</label><input id="qs" name="q" placeholder="Masalan: Asmaul husna, Yusuf, ramazon" autocomplete="off"><button class="btn btn-gold" type="submit">{ICON['search']}<span>Topish</span></button></form></section>
-<section class="c s12" id="sres" aria-live="polite"></section></div>''', active='search', robots='noindex, follow'))
-write('saqlangan/', page('saqlangan/', 'Saqlangan kitoblar', 'Saqlagan kitoblaringiz.', '''<div class="bento"><section class="c dark s12" style="padding:40px"><h1 class="h2" style="font-size:36px">Saqlangan kitoblar</h1><p class="lead" style="margin-top:8px">Kitob sahifasidagi saqlash belgisini bossangiz, kitob shu yerda chiqadi. Ro'yxatdan o'tish shart emas: ro'yxat shu qurilmada saqlanadi.</p></section>
-<section class="c s12"><p id="saved-empty" class="muted" style="margin:0">Hozircha saqlangan kitob yo'q.</p><div class="grid" id="saved" data-src="../search.json"></div></section></div>''', active='saved', robots='noindex, follow'))
+write('qidiruv/', page('qidiruv/', 'Qidiruv', 'Zaytun nashriyoti kitoblari bo‘yicha qidiruv.',
+      phead('Qidiruv', 'Kitob yoki mavzu qidiring', 'Kitob nomi, mavzu yoki dars nomi bo‘yicha qidiring.', crumbs_html([('Bosh sahifa', '../'), ('Qidiruv', None)]),
+            f'<form id="sform" class="search" role="search" data-src="../search.json" data-found="Topildi" data-none="Hech narsa topilmadi. Boshqa so‘z bilan urinib ko‘ring."><label for="qs" class="vh">Qidirish</label><input id="qs" name="q" placeholder="Masalan: Asmaul husna, Yusuf, ramazon" autocomplete="off"><button class="btn btn-gold" type="submit">{ICON["search"]}<span>Topish</span></button></form>') +
+      '<section class="sec"><div class="wrap" id="sres" aria-live="polite"></div></section>', active='search', robots='noindex, follow'))
+write('saqlangan/', page('saqlangan/', 'Saqlangan kitoblar', 'Saqlagan kitoblaringiz.',
+      phead('Shaxsiy javon', 'Saqlangan kitoblar', "Kitob sahifasidagi saqlash belgisini bossangiz, kitob shu yerda chiqadi. Ro'yxatdan o'tish shart emas.", crumbs_html([('Bosh sahifa', '../'), ('Saqlangan', None)])) +
+      '<section class="sec"><div class="wrap"><p id="saved-empty" class="muted">Hozircha saqlangan kitob yo\'q.</p><div class="grid" id="saved" data-src="../search.json"></div></div></section>', active='saved', robots='noindex, follow'))
 
 TOPIC_OF = {'Tafsir': 'tafsir', 'Asma ul husna': 'aqida', 'Ayol va qizlar uchun': 'ayol', 'Hikmatlar': 'hikmat', 'Odob': 'odob', 'Iblis': 'aqida',
             'Ramazon': 'ibodat', 'Tushlar': 'umumiy', 'Tolibi ilmlar uchun': 'ilm', 'Siyosat': 'siyrat', 'Umumiy': 'umumiy'}
@@ -732,15 +768,15 @@ qd = [{'u': '/' + book_url(p, ''), 'c': '/covers/' + p['L']['id'] + '.jpg', 't':
        'topic': TOPIC_OF.get(p['cat'], 'umumiy')} for p in sorted(PAIRS, key=lambda p: (p.get('series', ('', 0))[1] or 0))]
 def opts(name, items):
     return ''.join(f'<label class="opt"><input type="radio" name="{name}" value="{v}"{" checked" if i == 0 else ""}><span>{t}</span></label>' for i, (v, t) in enumerate(items))
-write('tanlash/', page('tanlash/', 'Qaysi kitobdan boshlay?', '3 ta savolga javob bering — sizga mos kitobni tavsiya qilamiz.', f'''<div class="bento">
-<section class="c dark s12" style="padding:40px"><h1 class="h-big" style="margin:0 0 10px;font-size:clamp(30px,4vw,48px)">Qaysi kitobdan boshlay?</h1><p class="lead">3 ta savolga javob bering, sizga mos kitoblarni tavsiya qilamiz.</p></section>
-<section class="c s12"><form id="quiz" class="quiz">
+write('tanlash/', page('tanlash/', 'Qaysi kitobdan boshlay?', '3 ta savolga javob bering — sizga mos kitobni tavsiya qilamiz.',
+      phead('Tavsiya', 'Qaysi kitobdan boshlay?', '3 ta savolga javob bering, sizga mos kitoblarni tavsiya qilamiz.', crumbs_html([('Bosh sahifa', '../'), ('Tavsiya', None)])) +
+      f'''<section class="sec"><div class="wrap"><form id="quiz" class="quiz box">
 <fieldset><legend>1. Kim o'qiydi?</legend>{opts('who', [('any', 'Men o‘zim'), ('ayol', 'Ayol yoki qiz'), ('yosh', 'Yoshlar')])}</fieldset>
 <fieldset><legend>2. Qaysi mavzu qiziq?</legend>{opts('topic', [('any', 'Farqi yo‘q'), ('tafsir', 'Qur’on tafsiri'), ('aqida', 'Alloh va aqida'), ('hikmat', 'Hikmatlar'), ('odob', 'Odob-axloq'), ('ayol', 'Ayollar uchun'), ('ibodat', 'Ibodat, Ramazon'), ('siyrat', 'Siyrat'), ('ilm', 'Ilm talabi')])}</fieldset>
 <fieldset><legend>3. Qancha vaqtingiz bor?</legend>{opts('len', [('any', 'Katta kitob ham bo‘laveradi'), ('short', 'Qisqaroq kitob (250 betgacha)')])}</fieldset>
-<button class="btn btn-dark" type="submit">Tavsiyani ko'rish</button></form>
-<script type="application/json" id="quiz-data">{json.dumps(qd, ensure_ascii=False).replace('</', '<\\/')}</script></section>
-<section class="c s12" id="quiz-res" aria-live="polite"><p class="muted" style="margin:0">Javoblarni tanlab, «Tavsiyani ko'rish»ni bosing.</p></section></div>'''))
+<button class="btn btn-dark" type="submit">Tavsiyani ko'rish {ICON['arrow']}</button></form>
+<script type="application/json" id="quiz-data">{json.dumps(qd, ensure_ascii=False).replace('</', '<\\/')}</script>
+<div id="quiz-res" aria-live="polite" style="margin-top:40px"></div></div></section>'''))
 reg('tanlash/', prio='0.5')
 
 # ===================== O'QISH (PDF.js) =====================
@@ -794,7 +830,7 @@ document.getElementById('zi').onclick=function(){rez(1.2)};document.getElementBy
 write('oqish/', reader_html)
 
 # ===================== 404, robots, sitemap, llms =====================
-write('404.html', page('404/', 'Sahifa topilmadi', 'Sahifa topilmadi.', '<div class="bento"><section class="c dark s12" style="padding:44px"><h1 class="h-big">Sahifa topilmadi</h1><p class="lead">Bu manzilda sahifa yo‘q. Bosh sahifaga qayting yoki qidiruvdan foydalaning.</p><div style="display:flex;gap:10px;margin-top:20px;flex-wrap:wrap"><a class="btn btn-gold" href="/">Bosh sahifa</a><a class="btn btn-line" href="/qidiruv/">Qidiruv</a></div></section></div>', robots='noindex'))
+write('404.html', page('404/', 'Sahifa topilmadi', 'Sahifa topilmadi.', phead('404', 'Sahifa topilmadi', 'Bu manzilda sahifa yo‘q. Bosh sahifaga qayting yoki qidiruvdan foydalaning.', '', '<div class="acts" style="margin-top:24px"><a class="btn btn-gold" href="/">Bosh sahifa</a><a class="btn btn-ghost" href="/qidiruv/">Qidiruv</a></div>'), robots='noindex'))
 
 with open(os.path.join(OUT, 'robots.txt'), 'w') as f:
     f.write('# Barcha qidiruv tizimlari va sun\'iy intellekt botlari uchun ochiq\n')
