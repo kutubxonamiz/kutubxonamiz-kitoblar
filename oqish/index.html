@@ -1,0 +1,47 @@
+<!doctype html><html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Onlayn o'qish — Zaytun nashriyoti</title><meta name="robots" content="noindex">
+<link rel="icon" href="../static/logo-64.png">
+<style>
+body{margin:0;background:#2B2F22;color:#F7F1DC;font:500 15px Inter,system-ui,sans-serif}
+.tb{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:8px;padding:10px 12px;background:#1E2410;flex-wrap:wrap}
+.tb a,.tb button{display:inline-grid;place-items:center;min-width:44px;height:44px;padding:0 12px;border-radius:12px;border:0;background:#2F3A17;color:#F7F1DC;font:600 15px Inter,sans-serif;cursor:pointer;text-decoration:none}
+.tb .gold{background:#D4AE45;color:#1E2410}
+.tb .t{flex:1;min-width:120px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:700}
+.tb input{width:64px;height:40px;border-radius:10px;border:0;text-align:center;font:600 15px Inter,sans-serif}
+#pages{display:flex;flex-direction:column;align-items:center;gap:14px;padding:16px 8px 60px}
+canvas{max-width:100%;height:auto;background:#fff;box-shadow:0 10px 30px #0006;border-radius:4px}
+.ph{background:#E8E2CF;border-radius:4px}
+#msg{padding:40px 20px;text-align:center;max-width:520px;margin:0 auto;line-height:1.6}
+#msg a{color:#D4AE45}
+</style></head><body>
+<div class="tb"><a href="#" id="back" aria-label="Orqaga">←</a><span class="t" id="title">Kitob</span>
+<button id="prev" aria-label="Oldingi bet">‹</button><label><span style="position:absolute;left:-9999px">Bet</span><input id="pg" inputmode="numeric" value="1"></label><span id="tot"></span><button id="next" aria-label="Keyingi bet">›</button>
+<button id="zo" aria-label="Kichraytirish">−</button><button id="zi" aria-label="Kattalashtirish">+</button><a class="gold" id="dl" href="#">PDF</a></div>
+<div id="msg">Kitob yuklanmoqda…</div><div id="pages"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script>
+(function(){
+var P=new URLSearchParams(location.search),id=(P.get('id')||'').replace(/[^0-9a-f]/g,''),slug=(P.get('s')||'').replace(/[^a-z0-9-]/g,''),kir=P.get('k')==='1';
+var back=document.getElementById('back');back.href='/'+(kir?'kirill/':'')+'kitob/'+slug+'/';
+var src='/pdf/'+id+'.pdf';document.getElementById('dl').href=src+'?dl=1';
+var store={get:function(k,d){try{var v=localStorage.getItem('zn:'+k);return v?JSON.parse(v):d}catch(e){return d}},set:function(k,v){try{localStorage.setItem('zn:'+k,JSON.stringify(v))}catch(e){}}};
+var prog=store.get('prog',{}),start=prog[id]||1,scale=1,doc=null,cur=start,rendered={},io;
+fetch('/search.json').then(function(r){return r.json()}).then(function(a){a.forEach(function(b){if(b.id===id){document.getElementById('title').textContent=b.t;document.title=b.t+' — o‘qish';window._b=b}})}).catch(function(){});
+pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+pdfjsLib.getDocument({url:src,disableAutoFetch:true,disableStream:false,rangeChunkSize:262144}).promise.then(function(d){
+ doc=d;document.getElementById('msg').remove();document.getElementById('tot').textContent='/ '+d.numPages;
+ var box=document.getElementById('pages');
+ for(var i=1;i<=d.numPages;i++){var c=document.createElement('div');c.className='ph';c.id='p'+i;c.dataset.n=i;c.style.width=Math.min(900,innerWidth-16)+'px';c.style.height=Math.round(Math.min(900,innerWidth-16)*1.414)+'px';box.appendChild(c)}
+ io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var n=+e.target.dataset.n;render(n);if(n+1<=doc.numPages)render(n+1);if(e.intersectionRatio>0.3){cur=n;mark()}}})},{rootMargin:'600px 0px',threshold:[0,0.3]});
+ box.querySelectorAll('.ph').forEach(function(x){io.observe(x)});
+ go(start,true);
+}).catch(function(){document.getElementById('msg').innerHTML='Kitobni ochib bo‘lmadi. <a href="'+src+'?dl=1">PDF faylni yuklab oling</a>.'});
+function render(n){if(rendered[n])return;rendered[n]=1;doc.getPage(n).then(function(pg){var w=Math.min(900,innerWidth-16)*scale,vp=pg.getViewport({scale:1}),s=w/vp.width,v=pg.getViewport({scale:s*(window.devicePixelRatio||1)});var cv=document.createElement('canvas');cv.width=v.width;cv.height=v.height;cv.style.width=w+'px';cv.setAttribute('aria-label',n+'-bet');var ph=document.getElementById('p'+n);ph.replaceWith(cv);cv.id='p'+n;cv.dataset.n=n;io.observe(cv);pg.render({canvasContext:cv.getContext('2d'),viewport:v})})}
+function go(n,instant){n=Math.max(1,Math.min(doc.numPages,n));var el=document.getElementById('p'+n);if(el)el.scrollIntoView({behavior:instant?'auto':'smooth'});cur=n;mark()}
+function mark(){document.getElementById('pg').value=cur;prog[id]=cur;store.set('prog',prog);var b=window._b;if(b)store.set('last',{href:b.u,title:b.t,cover:b.c,page:cur,pages:doc.numPages,t:Date.now()})}
+document.getElementById('prev').onclick=function(){go(cur-1)};document.getElementById('next').onclick=function(){go(cur+1)};
+document.getElementById('pg').onchange=function(){go(parseInt(this.value,10)||1)};
+function rez(f){scale=Math.max(0.6,Math.min(2.5,scale*f));var keep=cur;rendered={};document.querySelectorAll('#pages canvas,#pages .ph').forEach(function(el){var c=document.createElement('div');c.className='ph';c.id=el.id;c.dataset.n=el.dataset.n;var w=Math.min(900,innerWidth-16)*scale;c.style.width=w+'px';c.style.height=Math.round(w*1.414)+'px';el.replaceWith(c);io.observe(c)});go(keep,true)}
+document.getElementById('zi').onclick=function(){rez(1.2)};document.getElementById('zo').onclick=function(){rez(1/1.2)};
+})();
+</script></body></html>
